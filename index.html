@@ -3,122 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bolo Seekho - Step 1 Royal Jungle</title>
+<title>Bolo Seekho - Tameez Wala</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{
-  /* ROYAL COLOURS - Deep Purple + Royal Blue + Gold */
-  background:linear-gradient(180deg,#2b1055 0%, #4a1d7a 30%, #1a237e 60%, #0d3b2e 100%);
-  color:#fff;min-height:100vh;text-align:center;overflow-x:hidden;position:relative
-}
-/* GOLDEN BORDER - Royal */
-body:before{content:'';position:fixed;inset:8px;border:3px solid #FFD700;border-radius:22px;pointer-events:none;z-index:100;box-shadow:0 0 20px #FFD700}
+body{background:linear-gradient(180deg,#2b1055 0%,#4a1d7a 30%,#1a237e 60%,#0d3b2e 100%);color:#fff;min-height:100vh;text-align:center;overflow-x:hidden;position:relative}
+body:before{content:'';position:fixed;inset:8px;border:3px solid #FFD700;border-radius:22px;pointer-events:none;z-index:100}
 .top{padding:14px;position:relative;z-index:10}
-.logo{font-size:34px;font-weight:900;text-shadow:2px 2px 0 #FFD700}.logo span{background:linear-gradient(90deg,#FFD700,#ff5da2,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo{font-size:34px;font-weight:900}.logo span{background:linear-gradient(90deg,#FFD700,#ff5da2,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .sub{font-size:12px;color:#FFE082}
-/* TREES - Background */
-.tree{position:fixed;bottom:0;font-size:110px;z-index:1;opacity:.95}
-.tree.left{left:-10px}
-.tree.right{right:-10px}
-.tree.small{font-size:70px;bottom:0;opacity:.9}
-.tree2{position:fixed;bottom:0;left:80px;font-size:60px;z-index:1}
-.tree3{position:fixed;bottom:0;right:80px;font-size:60px;z-index:1}
-/* ANIMALS - Corner me */
-.animal{position:fixed;z-index:5;font-size:48px}
-.animal.elephant{left:8px;bottom:110px;animation:jump 3s infinite}
-.animal.monkey{right:10px;bottom:140px;animation:jump 2.5s infinite}
-.animal.rabbit{left:55px;bottom:20px}
-.animal.peacock{right:50px;bottom:18px}
-.animal.lion{left:120px;bottom:10px;font-size:36px}
-.animal.deer{right:120px;bottom:10px;font-size:36px}
-@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-/* BUTTERFLY - Udti hui */
-.butterfly{position:fixed;z-index:6;font-size:34px;animation:fly 8s infinite linear}
-.b1{top:90px;left:0;animation-duration:9s}
-.b2{top:140px;left:0;animation-duration:12s;animation-delay:2s}
-.b3{top:70px;left:0;animation-duration:7s;animation-delay:4s}
-@keyframes fly{0%{left:-10%;transform:rotate(0deg)}25%{transform:translateY(-20px) rotate(15deg)}50%{transform:translateY(10px) rotate(-10deg)}100%{left:110%;transform:rotate(0deg)}}
-/* JUGNOO - Fireflies chamakne wale */
+.tree{position:fixed;bottom:0;font-size:110px;z-index:1}.tree.left{left:-10px}.tree.right{right:-10px}
+.animal{position:fixed;z-index:5;font-size:48px}.animal.elephant{left:8px;bottom:110px}.animal.monkey{right:10px;bottom:140px}.animal.rabbit{left:55px;bottom:20px}.animal.peacock{right:50px;bottom:18px}
+.butterfly{position:fixed;z-index:6;font-size:34px;animation:fly 8s infinite linear}.b1{top:90px;left:0}.b2{top:140px;left:0;animation-duration:12s;animation-delay:2s}
+@keyframes fly{0%{left:-10%}100%{left:110%}}
 .jugnoo{position:fixed;width:10px;height:10px;background:#FFEB3B;border-radius:50%;box-shadow:0 0 15px 5px #FFEB3B;z-index:4;animation:blink 1.5s infinite alternate}
-@keyframes blink{from{opacity:.2;transform:scale(.6)}to{opacity:1;transform:scale(1.4)}}
-.j1{top:20%;left:15%}.j2{top:30%;left:85%}.j3{top:15%;left:70%}.j4{top:45%;left:5%}.j5{top:55%;left:92%}.j6{top:25%;left:40%}.j7{top:65%;left:12%}.j8{top:75%;left:88%}.j9{top:35%;left:55%}.j10{top:80%;left:30%}.j11{top:18%;left:28%}.j12{top:60%;left:68%}
-/* CLOUDS + FLOWERS */
-.cloud{position:fixed;top:8px;font-size:28px;z-index:2;animation:cloudMove 20s infinite linear}
-.c1{left:10%}.c2{left:60%;animation-delay:5s}
-@keyframes cloudMove{0%{transform:translateX(0)}100%{transform:translateX(40px)}}
-.flower{position:fixed;bottom:2px;font-size:26px;z-index:3}
-/* Teacher Box - Royal Card */
+@keyframes blink{from{opacity:.2}to{opacity:1}}
+.j1{top:20%;left:15%}.j2{top:30%;left:85%}.j3{top:15%;left:70%}.j4{top:45%;left:5%}.j5{top:55%;left:92%}
 .stage{display:flex;gap:10px;padding:10px;position:relative;z-index:10}
-.teacher{flex:1;background:linear-gradient(180deg,#FFF8E1,#fff);color:#111;border:3px solid #FFD700;border-radius:22px;padding:10px;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.teacher.active{border:5px solid #FFD700;box-shadow:0 0 25px #FFD700;transform:scale(1.02)}
-.teacher img{width:100%;height:270px;object-fit:cover;object-position:top;border-radius:16px;background:#ffe4ec}
-.teacher.speaking img{animation:talk .35s infinite alternate}
-@keyframes talk{from{transform:scale(1) translateY(0)}to{transform:scale(1.02) translateY(-4px)}}
-.mouth{position:absolute;left:50%;top:62%;transform:translateX(-50%);width:26px;height:10px;background:#7c2d12;border-radius:0 0 20px 20px;display:none;z-index:20}
-.teacher.speaking .mouth{display:block;animation:lip .3s infinite alternate}
-@keyframes lip{from{height:6px;width:20px}to{height:16px;width:30px}}
-.teacher b{font-size:22px}
-.speechBox{background:#FFF8E1;color:#4a1d7a;border:3px solid #FFD700;border-radius:18px;padding:14px;font-weight:800;font-size:18px;margin:10px;min-height:80px;display:flex;align-items:center;justify-content:center;position:relative;z-index:10;box-shadow:0 5px 15px rgba(0,0,0,.3)}
+.teacher{flex:1;background:linear-gradient(180deg,#FFF8E1,#fff);color:#111;border:3px solid #FFD700;border-radius:22px;padding:10px;position:relative;overflow:hidden}
+.teacher.active{border:5px solid #FFD700;box-shadow:0 0 25px #FFD700}
+.photoBox{width:100%;height:300px;overflow:hidden;border-radius:16px;position:relative;background:#ffe4ec}
+.photoBox img{width:100%;height:100%;object-fit:cover;object-position:top}
+.teacher.speaking .photoBox img{animation:bolRahi 0.28s infinite alternate}
+@keyframes bolRahi{from{transform:scale(1) translateY(0)}to{transform:scale(1.04) translateY(-6px)}}
+.mouth{position:absolute;left:50%;top:56%;transform:translateX(-50%);width:22px;height:6px;background:#5c1a05;border-radius:20px;display:none;z-index:20}
+.teacher.speaking .mouth{display:block;animation:munhHilao 0.25s infinite alternate}
+@keyframes munhHilao{0%{height:4px;width:16px;border-radius:50%}30%{height:10px;width:24px}60%{height:16px;width:30px;border-radius:0 0 20px 20px}100%{height:8px;width:20px}}
+.jaw{position:absolute;left:50%;top:64%;transform:translateX(-50%);width:40px;height:8px;display:none;z-index:19}
+.teacher.speaking .jaw{display:block;animation:jawHilao 0.25s infinite alternate}
+@keyframes jawHilao{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(4px)}}
+.sound{position:absolute;top:42%;right:6px;font-size:24px;display:none;z-index:20}
+.teacher.speaking .sound{display:block;animation:awaz 0.5s infinite}
+@keyframes awaz{0%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}100%{opacity:.3;transform:scale(.8)}}
+.talkingTag{display:none;background:#7b2ff7;color:#fff;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800;margin-top:4px}
+.teacher.speaking .talkingTag{display:inline-block;animation:tagBlink .6s infinite}
+@keyframes tagBlink{0%,100%{opacity:1}50%{opacity:.6}}
+.speechBox{background:#FFF8E1;color:#4a1d7a;border:3px solid #FFD700;border-radius:18px;padding:14px;font-weight:800;font-size:18px;margin:10px;min-height:80px;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
 .heard{background:#000;color:#FFEB3B;padding:8px;margin:0 10px;border-radius:10px;font-size:13px;position:relative;z-index:10}
-.micBtn{width:90px;height:90px;border-radius:50%;border:4px solid #FFD700;background:linear-gradient(135deg,#ff2e7a,#FFD700);font-size:40px;margin:12px auto;cursor:pointer;position:relative;z-index:10;box-shadow:0 0 20px #FFD700}
+.micBtn{width:110px;height:110px;border-radius:50%;border:4px solid #FFD700;background:linear-gradient(135deg,#ff2e7a,#FFD700);font-size:50px;margin:12px auto;position:relative;z-index:10}
 .micBtn.listening{background:#00e676;animation:pulse 1s infinite}
 @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
 .status{background:rgba(255,255,255,.2);padding:8px;margin:10px;border-radius:20px;font-size:13px;position:relative;z-index:10}
-.bigBtn{width:calc(100% - 20px);padding:15px;border:none;border-radius:18px;font-size:17px;font-weight:900;cursor:pointer;margin:6px 10px;color:#fff;background:linear-gradient(90deg,#7b2ff7,#FFD700);color:#2b1055;position:relative;z-index:10}
+.voiceTag{background:#00e676;color:#000;padding:6px 14px;border-radius:20px;font-weight:900;display:inline-block;margin:6px;position:relative;z-index:10}
 </style>
 </head>
 <body>
-
-<!-- BACKGROUND NATURE -->
-<div class="cloud c1">☁️☁️</div><div class="cloud c2">☁️</div>
 <div class="tree left">🌳</div><div class="tree right">🌳</div>
-<div class="tree2">🌲</div><div class="tree3">🌴</div>
-<div class="tree small" style="left:150px">🌳</div><div class="tree small" style="right:150px">🌳</div>
-
-<!-- ANIMALS -->
-<div class="animal elephant">🐘</div><div class="animal monkey">🐒</div>
-<div class="animal rabbit">🐰</div><div class="animal peacock">🦚</div>
-<div class="animal lion">🦁</div><div class="animal deer">🦌</div>
-
-<!-- BUTTERFLY -->
-<div class="butterfly b1">🦋</div><div class="butterfly b2">🦋</div><div class="butterfly b3">🦋</div>
-
-<!-- JUGNOO -->
-<div class="jugnoo j1"></div><div class="jugnoo j2"></div><div class="jugnoo j3"></div><div class="jugnoo j4"></div><div class="jugnoo j5"></div><div class="jugnoo j6"></div><div class="jugnoo j7"></div><div class="jugnoo j8"></div><div class="jugnoo j9"></div><div class="jugnoo j10"></div><div class="jugnoo j11"></div><div class="jugnoo j12"></div>
-
-<div class="flower" style="left:10px">🌸🌷🌻</div><div class="flower" style="right:10px">🌻🌷🌸</div>
-<div style="position:fixed;top:40px;left:10px;z-index:2;font-size:28px">⭐🌙⭐</div>
-<div style="position:fixed;top:40px;right:10px;z-index:2;font-size:28px">⭐🌙⭐</div>
-
-<div class="top"><div class="logo">BOLO <span>SEEKHO</span> 👑</div><div class="sub">🌳 Royal Jungle School • Step 1 - Mic • Language • Naam • Voice Only • Hindi, English, Maths 🌳</div></div>
-
+<div class="animal elephant">🐘</div><div class="animal monkey">🐒</div><div class="animal rabbit">🐰</div><div class="animal peacock">🦚</div>
+<div class="butterfly b1">🦋</div><div class="butterfly b2">🦋</div>
+<div class="jugnoo j1"></div><div class="jugnoo j2"></div><div class="jugnoo j3"></div><div class="jugnoo j4"></div><div class="jugnoo j5"></div>
+<div class="top"><div class="logo">BOLO <span>SEEKHO</span> 👑</div><div class="sub">🌳 100% VOICE - Bas Bolo 🎤</div></div>
+<div class="voiceTag">🎤 100% VOICE MODE - NO TOUCH</div>
 <div class="speechBox" id="speechBox">Mic open boliye... Say open the mic 🎤</div>
 <div class="heard" id="heardBox">Tumne bola: -</div>
 
 <div class="stage">
 <div class="teacher" id="cardSantoo">
-<img src="santoo.png" alt="Santoo">
-<div class="mouth"></div>
+<div class="photoBox">
+<img src="santoo.jpg" onerror="this.onerror=null;this.src='santoo.png'">
+<div class="mouth"></div><div class="jaw"></div><div class="sound">🔊</div>
+</div>
 <div><b>Santoo / संतू 👑</b></div>
 <div style="font-size:14px;color:#be185d;font-weight:800">Teacher • अध्यापिका</div>
-<div style="font-size:12px">Hindi • English • Maths - Sab padhati hai 🌸</div>
+<div style="font-size:12px">Hindi • English • Maths 🌸</div>
+<!-- TAMEEZ WALA - Santoo -->
+<div class="talkingTag">🙏 अध्यापिका संतू बोल रही हैं...</div>
 </div>
+
 <div class="teacher" id="cardSatya">
-<img src="satya.png" alt="Satya">
-<div class="mouth"></div>
+<div class="photoBox">
+<img src="satya.jpg" onerror="this.onerror=null;this.src='satya.png'">
+<div class="mouth"></div><div class="jaw"></div><div class="sound">🔊</div>
+</div>
 <div><b>Satya 👑</b></div>
 <div style="font-size:14px;color:#1d4ed8;font-weight:800">Teacher</div>
-<div style="font-size:12px">Hindi • English • Maths - Sab padhate hai 🌳</div>
+<div style="font-size:12px">Hindi • English • Maths 🌳</div>
+<!-- TAMEEZ WALA - Satya -->
+<div class="talkingTag">🙏 Satya Teacher is speaking...</div>
 </div>
 </div>
 
-<button class="micBtn" id="micBtn" onclick="startMic()">🎤</button>
-<div class="status" id="statusText">Pehle bolo - "Mic open" / "Open the mic" 🦋</div>
-<button class="bigBtn" onclick="startMic()">▶️ MIC OPEN BOLO 🎤</button>
-<div class="status" id="doneBox">Step 1 chal raha hai... 🐘🦋✨</div>
+<div class="micBtn listening" id="micBtn">🎤</div>
+<div class="status" id="statusText">🎤 Mic apne aap ON hai... Bas Bolo!</div>
+<div class="status" id="doneBox">Step 1 - 100% Voice chal raha hai... 🐘🦋✨</div>
 
 <script>
-let step='mic', lang='', childName='', recognition=null, silentTimer=null;
+let step='mic', lang='', childName='', recognition=null, isSpeaking=false, started=false;
 let hv=null, ev=null;
 function pickVoice(){let v=speechSynthesis.getVoices(); hv=v.find(x=>x.lang==='hi-IN')||v[0]; ev=v.find(x=>x.lang==='en-IN')||v.find(x=>x.lang.startsWith('en'))||v[0];}
 speechSynthesis.onvoiceschanged=pickVoice; pickVoice();
@@ -126,23 +95,28 @@ function setSpeech(t){document.getElementById('speechBox').innerText=t;}
 function setHeard(t){document.getElementById('heardBox').innerText='Tumne bola: '+t;}
 function setActive(who){document.getElementById('cardSantoo').classList.toggle('active',who==='santoo');document.getElementById('cardSatya').classList.toggle('active',who==='satya');}
 function speak(text,isHindi,who,cb){
-  if(recognition) try{recognition.stop()}catch(e){}
+  isSpeaking=true;
+  // TAMEEZ WALA STATUS
+  if(who==='santoo') document.getElementById('statusText').innerText='🙏 अध्यापिका संतू बोल रही हैं...';
+  else document.getElementById('statusText').innerText='🙏 Satya Teacher is speaking...';
+  if(recognition) try{recognition.abort()}catch(e){}
   let card=document.getElementById(who==='santoo'?'cardSantoo':'cardSatya');
   card.classList.add('speaking'); setActive(who);
   speechSynthesis.cancel();
   let u=new SpeechSynthesisUtterance(text); u.lang=isHindi?'hi-IN':'en-IN'; u.voice=isHindi?hv:ev; u.rate=0.85; u.pitch=1.1;
-  u.onend=()=>{card.classList.remove('speaking'); if(cb)cb();};
-  u.onerror=()=>{card.classList.remove('speaking'); if(cb)cb();};
+  u.onend=()=>{card.classList.remove('speaking'); isSpeaking=false; if(cb)cb();};
+  u.onerror=()=>{card.classList.remove('speaking'); isSpeaking=false; if(cb)cb();};
   speechSynthesis.speak(u);
 }
-function startIntro(){
+function startFlow(){
+  if(started) return; started=true; step='mic';
   setSpeech('Mic open boliye... Say open the mic');
-  speak('Mic open boliye',true,'santoo',()=>{ speak('Say open the mic',false,'satya'); });
+  speak('Mic open boliye',true,'santoo',()=>{ speak('Say open the mic',false,'satya',()=>{ listenLoop(); }); });
 }
 function askLanguage(){
-  step='language'; setActive('santoo');
-  setSpeech('Hindi bhasha ke liye Hindi boliye. For English language, say English.');
-  speak('Hindi bhasha ke liye Hindi boliye',true,'santoo',()=>{ speak('For English language, say English',false,'satya',()=>{ listenLoop(); }); });
+  step='language';
+  setSpeech('Hi, main Santoo hu, Hindi bhasha ke liye Hindi boliye. For English language, say English.');
+  speak('Hi, main Santoo hu, Hindi bhasha ke liye Hindi boliye',true,'santoo',()=>{ speak('For English language, say English',false,'satya',()=>{ listenLoop(); }); });
 }
 function askName(){
   step='name';
@@ -150,57 +124,46 @@ function askName(){
   else { setSpeech("Hi, I am Satya, what's your name?"); speak("Hi, I am Satya, what's your name?",false,'satya',()=>listenLoop()); }
 }
 function listenLoop(){
+  if(isSpeaking) return;
   let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){alert('Chrome / Edge me kholo');return;}
-  if(recognition) try{recognition.stop()}catch(e){}
-  recognition=new SR(); recognition.lang=lang==='english'?'en-IN':'hi-IN'; recognition.continuous=false;
-  document.getElementById('micBtn').classList.add('listening');
-  document.getElementById('statusText').innerText='🎤 Sun rahi hu... Bolo!';
-  clearTimeout(silentTimer);
-  silentTimer=setTimeout(()=>{ try{recognition.stop()}catch(e){} onNoAnswer(); },8000);
-  recognition.onresult=(e)=>{
-    clearTimeout(silentTimer);
-    document.getElementById('micBtn').classList.remove('listening');
-    let h=e.results[0][0].transcript.toLowerCase(); setHeard(h);
-    handleVoice(h);
-  };
-  recognition.onerror=()=>{ clearTimeout(silentTimer); document.getElementById('micBtn').classList.remove('listening'); onNoAnswer(); };
-  recognition.onend=()=>{ document.getElementById('micBtn').classList.remove('listening'); };
-  recognition.start();
-}
-function onNoAnswer(){
-  if(step==='language'){
-    setSpeech('Aapne koi jawab nahi diya. Hindi bhasha ke liye Hindi boliye. For English language, say English.');
-    speak('Aapne koi jawab nahi diya. Hindi bhasha ke liye Hindi boliye.',true,'santoo',()=>{ speak('You did not answer. For English language, say English.',false,'satya',()=>listenLoop()); });
-  } else if(step==='name'){
-    if(lang==='hindi'){ speak('Aapne koi jawab nahi diya. Aapka naam kya hai?',true,'santoo',()=>listenLoop()); }
-    else { speak('You did not answer. What is your name?',false,'satya',()=>listenLoop()); }
-  } else if(step==='mic'){ speak('Mic open boliye. Say open the mic.',true,'santoo',()=>listenLoop()); }
+  if(!SR) return;
+  if(recognition) try{recognition.abort()}catch(e){}
+  recognition=new SR();
+  if(step==='mic'||step==='language') recognition.lang='en-IN';
+  else recognition.lang=lang==='english'?'en-IN':'hi-IN';
+  recognition.continuous=false;
+  document.getElementById('micBtn').className='micBtn listening';
+  document.getElementById('statusText').innerText='🎤 Adhyapika ji sun rahi hain... Bolo!';
+  recognition.onresult=(e)=>{ let h=e.results[0][0].transcript.toLowerCase(); setHeard(h); handleVoice(h); };
+  recognition.onerror=()=>{ setTimeout(()=>{ if(!isSpeaking) listenLoop(); },1000); };
+  recognition.onend=()=>{ if(!isSpeaking && step!=='done'){ setTimeout(()=>listenLoop(),300); } };
+  try{ recognition.start(); }catch(e){ setTimeout(()=>listenLoop(),500); }
 }
 function handleVoice(h){
   if(step==='mic'){
-    if(h.includes('mic')||h.includes('open')||h.includes('mike')||h.includes('start')){ askLanguage(); return; }
+    if(h.includes('mic')||h.includes('mike')||h.includes('open')||h.includes('kholo')||h.includes('start')){ askLanguage(); return; }
     else { speak('Mic open boliye. Say open the mic.',true,'santoo',()=>listenLoop()); return; }
   }
-  if(h.includes('namaskar')&&h.includes('santoo')){ lang='hindi'; setSpeech('Namaskar! Main Santoo hu.'); speak('Namaskar! Main Santoo hu. Hindi bhasha ke liye Hindi boliye.',true,'santoo',()=>{step='language'; listenLoop();}); return; }
-  if(h.includes('hi')&&h.includes('satya')){ lang='english'; setSpeech('Hello! I am Satya.'); speak('Hello! I am Satya. For English language, say English.',false,'satya',()=>{step='language'; listenLoop();}); return; }
+  if(h.includes('namaskar')&&h.includes('santoo')){ lang='hindi'; speak('Namaskar! Main Santoo hu.',true,'santoo',()=>{step='language'; listenLoop();}); return; }
+  if((h.includes('hi')||h.includes('hello'))&&h.includes('satya')){ lang='english'; speak('Hello! I am Satya.',false,'satya',()=>{step='language'; listenLoop();}); return; }
   if(step==='language'){
-    if(h.includes('hindi')||h.includes('हिंदी')||h.includes('hind')){ lang='hindi'; askName(); return; }
+    if(h.includes('hindi')||h.includes('हिंदी')){ lang='hindi'; askName(); return; }
     if(h.includes('english')||h.includes('inglish')){ lang='english'; askName(); return; }
-    onNoAnswer(); return;
+    speak('Aapne koi jawab nahi diya. Hindi bhasha ke liye Hindi boliye.',true,'santoo',()=>{ speak('You did not answer. For English language, say English.',false,'satya',()=>listenLoop()); });
+    return;
   }
   if(step==='name'){
-    childName=h.replace('mera naam','').replace('my name is','').replace('mera nam','').trim();
+    childName=h.replace('mera naam','').replace('my name is','').trim();
     childName=childName.charAt(0).toUpperCase()+childName.slice(1);
     step='done'; localStorage.setItem('bolo_name',childName); localStorage.setItem('bolo_lang',lang);
-    if(lang==='hindi'){ setSpeech('Namaskar '+childName+'! Bahut badhiya! Step 1 Complete!'); speak('Namaskar '+childName+'! Bahut badhiya! Step 1 complete ho gaya!',true,'santoo'); }
-    else { setSpeech('Hello '+childName+'! Excellent! Step 1 Complete!'); speak('Hello '+childName+'! Excellent! Step 1 complete!',false,'satya'); }
-    document.getElementById('doneBox').innerText='✅ STEP 1 DONE - Naam: '+childName+' | Language: '+lang+' 🌳🦋✨';
+    if(lang==='hindi'){ setSpeech('Namaskar '+childName+'! Step 1 Complete!'); speak('Namaskar '+childName+'! Bahut badhiya!',true,'santoo'); }
+    else { setSpeech('Hello '+childName+'! Step 1 Complete!'); speak('Hello '+childName+'! Step 1 complete!',false,'satya'); }
+    document.getElementById('doneBox').innerText='✅ STEP 1 DONE - Naam: '+childName+' | Language: '+lang;
     return;
   }
 }
-function startMic(){ listenLoop(); }
-window.onload=()=>{ setTimeout(startIntro,800); };
+window.onload=()=>{ setTimeout(()=>{ startFlow(); },1000); setTimeout(()=>{ if(!started) startFlow(); },3000); };
+document.addEventListener('click',()=>{ if(!started) startFlow(); },{once:true});
 </script>
 </body>
 </html>
