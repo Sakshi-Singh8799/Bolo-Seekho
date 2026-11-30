@@ -3,167 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bolo Seekho - Tameez Wala</title>
+<title>Bolo Seekho</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:linear-gradient(180deg,#2b1055 0%,#4a1d7a 30%,#1a237e 60%,#0d3b2e 100%);color:#fff;min-height:100vh;text-align:center;overflow-x:hidden;position:relative}
-body:before{content:'';position:fixed;inset:8px;border:3px solid #FFD700;border-radius:22px;pointer-events:none;z-index:100}
-.top{padding:14px;position:relative;z-index:10}
-.logo{font-size:34px;font-weight:900}.logo span{background:linear-gradient(90deg,#FFD700,#ff5da2,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{font-size:12px;color:#FFE082}
-.tree{position:fixed;bottom:0;font-size:110px;z-index:1}.tree.left{left:-10px}.tree.right{right:-10px}
-.animal{position:fixed;z-index:5;font-size:48px}.animal.elephant{left:8px;bottom:110px}.animal.monkey{right:10px;bottom:140px}.animal.rabbit{left:55px;bottom:20px}.animal.peacock{right:50px;bottom:18px}
-.butterfly{position:fixed;z-index:6;font-size:34px;animation:fly 8s infinite linear}.b1{top:90px;left:0}.b2{top:140px;left:0;animation-duration:12s;animation-delay:2s}
-@keyframes fly{0%{left:-10%}100%{left:110%}}
-.jugnoo{position:fixed;width:10px;height:10px;background:#FFEB3B;border-radius:50%;box-shadow:0 0 15px 5px #FFEB3B;z-index:4;animation:blink 1.5s infinite alternate}
-@keyframes blink{from{opacity:.2}to{opacity:1}}
-.j1{top:20%;left:15%}.j2{top:30%;left:85%}.j3{top:15%;left:70%}.j4{top:45%;left:5%}.j5{top:55%;left:92%}
-.stage{display:flex;gap:10px;padding:10px;position:relative;z-index:10}
-.teacher{flex:1;background:linear-gradient(180deg,#FFF8E1,#fff);color:#111;border:3px solid #FFD700;border-radius:22px;padding:10px;position:relative;overflow:hidden}
-.teacher.active{border:5px solid #FFD700;box-shadow:0 0 25px #FFD700}
-.photoBox{width:100%;height:300px;overflow:hidden;border-radius:16px;position:relative;background:#ffe4ec}
-.photoBox img{width:100%;height:100%;object-fit:cover;object-position:top}
-.teacher.speaking .photoBox img{animation:bolRahi 0.28s infinite alternate}
-@keyframes bolRahi{from{transform:scale(1) translateY(0)}to{transform:scale(1.04) translateY(-6px)}}
-.mouth{position:absolute;left:50%;top:56%;transform:translateX(-50%);width:22px;height:6px;background:#5c1a05;border-radius:20px;display:none;z-index:20}
-.teacher.speaking .mouth{display:block;animation:munhHilao 0.25s infinite alternate}
-@keyframes munhHilao{0%{height:4px;width:16px;border-radius:50%}30%{height:10px;width:24px}60%{height:16px;width:30px;border-radius:0 0 20px 20px}100%{height:8px;width:20px}}
-.jaw{position:absolute;left:50%;top:64%;transform:translateX(-50%);width:40px;height:8px;display:none;z-index:19}
-.teacher.speaking .jaw{display:block;animation:jawHilao 0.25s infinite alternate}
-@keyframes jawHilao{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(4px)}}
-.sound{position:absolute;top:42%;right:6px;font-size:24px;display:none;z-index:20}
-.teacher.speaking .sound{display:block;animation:awaz 0.5s infinite}
-@keyframes awaz{0%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}100%{opacity:.3;transform:scale(.8)}}
-.talkingTag{display:none;background:#7b2ff7;color:#fff;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:800;margin-top:4px}
-.teacher.speaking .talkingTag{display:inline-block;animation:tagBlink .6s infinite}
-@keyframes tagBlink{0%,100%{opacity:1}50%{opacity:.6}}
-.speechBox{background:#FFF8E1;color:#4a1d7a;border:3px solid #FFD700;border-radius:18px;padding:14px;font-weight:800;font-size:18px;margin:10px;min-height:80px;display:flex;align-items:center;justify-content:center;position:relative;z-index:10}
-.heard{background:#000;color:#FFEB3B;padding:8px;margin:0 10px;border-radius:10px;font-size:13px;position:relative;z-index:10}
-.micBtn{width:110px;height:110px;border-radius:50%;border:4px solid #FFD700;background:linear-gradient(135deg,#ff2e7a,#FFD700);font-size:50px;margin:12px auto;position:relative;z-index:10}
-.micBtn.listening{background:#00e676;animation:pulse 1s infinite}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
-.status{background:rgba(255,255,255,.2);padding:8px;margin:10px;border-radius:20px;font-size:13px;position:relative;z-index:10}
-.voiceTag{background:#00e676;color:#000;padding:6px 14px;border-radius:20px;font-weight:900;display:inline-block;margin:6px;position:relative;z-index:10}
+body{background:#FFF7ED;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:10px}
+.top{width:100%;max-width:900px;text-align:center;padding:10px}
+.top h1{font-size:32px;color:#FF6B00}
+.top p{color:#666;font-size:14px}
+.teachers{width:100%;max-width:900px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.card{flex:1;min-width:280px;max-width:420px;background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px rgba(0,0,0,.1);border:3px solid #eee;height:460px;display:flex;flex-direction:column}
+.card.active{border-color:#FF6B00}
+.card img{width:100%;height:360px;object-fit:cover;object-position:top center;display:block;background:#FFF1E6;flex-shrink:0}
+.card h2{text-align:center;font-size:26px;margin:10px 0 2px}
+.card .role{text-align:center;color:#888;font-size:15px;padding-bottom:10px}
+.card.speaking{border-color:#FF6B00;box-shadow:0 0 0 3px #FF6B00, 0 0 25px #FFB066;animation:glow 0.5s infinite alternate}
+@keyframes glow{from{box-shadow:0 0 0 3px #FF6B00}to{box-shadow:0 0 0 5px #FFB066, 0 0 25px #FFB066}}
+.mic-box{width:100%;max-width:900px;background:white;margin-top:14px;border-radius:20px;padding:16px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.08)}
+#speakText{font-size:20px;min-height:60px;color:#222;line-height:1.4}
+#speakText small{display:block;color:#FF6B00;margin-top:4px;font-size:14px}
+#status{margin:8px 0;color:#666;font-size:14px}
+.btn{border:0;padding:14px 22px;border-radius:50px;font-size:18px;font-weight:700;cursor:pointer;width:100%;max-width:320px}
+#startBtn{background:#FF6B00;color:white}
+#micBtn{background:#22C55E;color:white;display:none;font-size:22px}
+#micBtn.listening{background:#EF4444;animation:pulse 1s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+#heard{margin-top:10px;background:#FFF7ED;padding:10px;border-radius:12px;font-size:16px;min-height:24px}
+.hint{font-size:13px;color:#999;margin-top:8px}
+@media(max-width:600px){.card{height:400px}.card img{height:300px}.top h1{font-size:26px}#speakText{font-size:18px}}
 </style>
 </head>
 <body>
-<div class="tree left">🌳</div><div class="tree right">🌳</div>
-<div class="animal elephant">🐘</div><div class="animal monkey">🐒</div><div class="animal rabbit">🐰</div><div class="animal peacock">🦚</div>
-<div class="butterfly b1">🦋</div><div class="butterfly b2">🦋</div>
-<div class="jugnoo j1"></div><div class="jugnoo j2"></div><div class="jugnoo j3"></div><div class="jugnoo j4"></div><div class="jugnoo j5"></div>
-<div class="top"><div class="logo">BOLO <span>SEEKHO</span> 👑</div><div class="sub">🌳 100% VOICE - Bas Bolo 🎤</div></div>
-<div class="voiceTag">🎤 100% VOICE MODE - NO TOUCH</div>
-<div class="speechBox" id="speechBox">Mic open boliye... Say open the mic 🎤</div>
-<div class="heard" id="heardBox">Tumne bola: -</div>
 
-<div class="stage">
-<div class="teacher" id="cardSantoo">
-<div class="photoBox">
-<img src="santoo.jpg" onerror="this.onerror=null;this.src='santoo.png'">
-<div class="mouth"></div><div class="jaw"></div><div class="sound">🔊</div>
-</div>
-<div><b>Santoo / संतू 👑</b></div>
-<div style="font-size:14px;color:#be185d;font-weight:800">Teacher • अध्यापिका</div>
-<div style="font-size:12px">Hindi • English • Maths 🌸</div>
-<!-- TAMEEZ WALA - Santoo -->
-<div class="talkingTag">🙏 अध्यापिका संतू बोल रही हैं...</div>
+<div class="top">
+<h1>🌸 Bolo Seekho 🌸</h1>
+<p>Tap Start • Phir Bolo • Seekho</p>
 </div>
 
-<div class="teacher" id="cardSatya">
-<div class="photoBox">
-<img src="satya.jpg" onerror="this.onerror=null;this.src='satya.png'">
-<div class="mouth"></div><div class="jaw"></div><div class="sound">🔊</div>
+<div class="teachers">
+<div class="card" id="santooCard">
+<img src="santoo.jpg" alt="Santoo">
+<h2>संतू <span style="font-size:18px">| Santoo</span></h2>
+<div class="role">अध्यापिका</div>
 </div>
-<div><b>Satya 👑</b></div>
-<div style="font-size:14px;color:#1d4ed8;font-weight:800">Teacher</div>
-<div style="font-size:12px">Hindi • English • Maths 🌳</div>
-<!-- TAMEEZ WALA - Satya -->
-<div class="talkingTag">🙏 Satya Teacher is speaking...</div>
+<div class="card" id="satyaCard">
+<img src="satya.jpg" alt="Satya">
+<h2>Satya</h2>
+<div class="role">Teacher</div>
 </div>
 </div>
 
-<div class="micBtn listening" id="micBtn">🎤</div>
-<div class="status" id="statusText">🎤 Mic apne aap ON hai... Bas Bolo!</div>
-<div class="status" id="doneBox">Step 1 - 100% Voice chal raha hai... 🐘🦋✨</div>
+<div class="mic-box">
+<div id="speakText">Start dabao, phir Santoo aur Satya bolenge ❤️<small>Start button dabana zaroori hai - bina iske mic on nahi hoga</small></div>
+<div id="status">Mic: Band hai</div>
+<button id="startBtn" class="btn">▶️ START - Shuru Karo</button>
+<button id="micBtn" class="btn">🎤 Mic Dabao Aur Bolo</button>
+<div id="heard">Tumne bola: -</div>
+<div class="hint">Phone me Chrome use karo • Mic Allow karna • Awaz tez rakhna</div>
+</div>
 
 <script>
-let step='mic', lang='', childName='', recognition=null, isSpeaking=false, started=false;
-let hv=null, ev=null;
-function pickVoice(){let v=speechSynthesis.getVoices(); hv=v.find(x=>x.lang==='hi-IN')||v[0]; ev=v.find(x=>x.lang==='en-IN')||v.find(x=>x.lang.startsWith('en'))||v[0];}
-speechSynthesis.onvoiceschanged=pickVoice; pickVoice();
-function setSpeech(t){document.getElementById('speechBox').innerText=t;}
-function setHeard(t){document.getElementById('heardBox').innerText='Tumne bola: '+t;}
-function setActive(who){document.getElementById('cardSantoo').classList.toggle('active',who==='santoo');document.getElementById('cardSatya').classList.toggle('active',who==='satya');}
-function speak(text,isHindi,who,cb){
-  isSpeaking=true;
-  // TAMEEZ WALA STATUS
-  if(who==='santoo') document.getElementById('statusText').innerText='🙏 अध्यापिका संतू बोल रही हैं...';
-  else document.getElementById('statusText').innerText='🙏 Satya Teacher is speaking...';
-  if(recognition) try{recognition.abort()}catch(e){}
-  let card=document.getElementById(who==='santoo'?'cardSantoo':'cardSatya');
-  card.classList.add('speaking'); setActive(who);
+let step = 'start';
+let lang = '';
+let recognition = null;
+let isListening = false;
+const speakText = document.getElementById('speakText');
+const statusEl = document.getElementById('status');
+const heardEl = document.getElementById('heard');
+const santooCard = document.getElementById('santooCard');
+const satyaCard = document.getElementById('satyaCard');
+
+function speak(text, langCode, card, onEnd){
   speechSynthesis.cancel();
-  let u=new SpeechSynthesisUtterance(text); u.lang=isHindi?'hi-IN':'en-IN'; u.voice=isHindi?hv:ev; u.rate=0.85; u.pitch=1.1;
-  u.onend=()=>{card.classList.remove('speaking'); isSpeaking=false; if(cb)cb();};
-  u.onerror=()=>{card.classList.remove('speaking'); isSpeaking=false; if(cb)cb();};
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('speaking','active'));
+  if(card){card.classList.add('speaking','active');}
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = langCode;
+  u.rate = 0.95;
+  u.pitch = 1;
+  u.onend = ()=>{ document.querySelectorAll('.card').forEach(c=>c.classList.remove('speaking')); if(onEnd) onEnd(); };
+  u.onerror = ()=>{ if(onEnd) onEnd(); };
   speechSynthesis.speak(u);
 }
-function startFlow(){
-  if(started) return; started=true; step='mic';
-  setSpeech('Mic open boliye... Say open the mic');
-  speak('Mic open boliye',true,'santoo',()=>{ speak('Say open the mic',false,'satya',()=>{ listenLoop(); }); });
+function show(t, sub=''){ speakText.innerHTML = t + (sub?`<small>${sub}</small>`:''); }
+
+function startRecognition(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ alert('Is browser me mic nahi chalega. Chrome use karo.'); return; }
+  if(recognition) try{recognition.stop();}catch(e){}
+  recognition = new SR();
+  recognition.lang = 'hi-IN';
+  if(step==='askedNameEnglish') recognition.lang = 'en-IN';
+  recognition.interimResults = false;
+  recognition.continuous = false;
+  recognition.onstart = ()=>{ isListening=true; statusEl.textContent='Mic: Sun raha hu... Bolo!'; document.getElementById('micBtn').classList.add('listening'); document.getElementById('micBtn').textContent='🔴 Sun raha hu...'; };
+  recognition.onend = ()=>{ isListening=false; document.getElementById('micBtn').classList.remove('listening'); document.getElementById('micBtn').textContent='🎤 Mic Dabao Aur Bolo'; };
+  recognition.onresult = (e)=>{ const txt = e.results[0][0].transcript.toLowerCase().trim(); heardEl.textContent = 'Tumne bola: '+txt; handleAnswer(txt); };
+  recognition.onerror = (e)=>{ statusEl.textContent='Mic Error: '+e.error+' - Dobara Mic dabao'; };
+  try{ recognition.start(); }catch(err){ statusEl.textContent='Mic dobara dabao'; }
 }
+
+function handleAnswer(txt){
+  if(step==='waitMicOpen'){
+    if(txt.includes('mic') || txt.includes('open') || txt.includes('mike') || txt.includes('khol') || txt.includes('mic open')){
+      askLanguage();
+    } else {
+      show('Mic khula nahi, dobara bolo','Mic open boliye');
+      speak('Mic open boliye', 'hi-IN', santooCard, ()=>{
+        speak('Say open the mic', 'en-IN', satyaCard, ()=>{});
+      });
+    }
+  } else if(step==='waitLang'){
+    if(txt.includes('hindi') || txt.includes('हिंदी') || txt.includes('hind')){
+      lang='hindi'; step='askedNameHindi';
+      show('नमस्कार मैं संतू हूँ, आपका नाम क्या है।','Namaskar, Main Santoo Hu');
+      speak('नमस्कार मैं संतू हूँ, आपका नाम क्या है।', 'hi-IN', santooCard, ()=>{});
+    } else if(txt.includes('english') || txt.includes('angrezi') || txt.includes('inglish') || txt.includes('english')){
+      lang='english'; step='askedNameEnglish';
+      show("Hi. I am Satya, what's your name?",'Hi, I am Satya');
+      speak("Hi. I am Satya, what's your name?", 'en-IN', satyaCard, ()=>{});
+    } else {
+      noAnswerFlow();
+    }
+  } else if(step==='askedNameHindi'){
+    if(txt.includes('namaskar') || txt.includes('namaste') || txt.includes('hi') || txt.includes('hello') || txt.includes('santoo') || txt.includes('santu')){
+      show('नमस्कार! Bahut achha laga tumse milke!','Namaskar!');
+      speak('नमस्कार! बहुत अच्छा लगा तुमसे मिलके!', 'hi-IN', santooCard, ()=>{});
+    } else {
+      show('Namaskar! Tumhara naam bahut pyara hai!','Tumhara naam kya hai?');
+      speak('नमस्कार! तुम्हारा नाम बहुत प्यारा है!', 'hi-IN', santooCard, ()=>{});
+    }
+  } else if(step==='askedNameEnglish'){
+    if(txt.includes('hi') || txt.includes('hello') || txt.includes('satya') || txt.includes('hey')){
+      show('Hello! Nice to meet you!','Hello!');
+      speak('Hello! Nice to meet you!', 'en-IN', satyaCard, ()=>{});
+    } else {
+      show('Hello! Nice name!','Nice to meet you!');
+      speak('Hello! Nice to meet you! Your name is very nice!', 'en-IN', satyaCard, ()=>{});
+    }
+  }
+}
+
+function noAnswerFlow(){
+  show('आपने कोई जवाब नहीं दिया।','Aapne koi jawab nahi diya');
+  speak('आपने कोई जवाब नहीं दिया।', 'hi-IN', santooCard, ()=>{
+    show('हिंदी भाषा के लिए हिंदी बोलिए।','Hindi bhasha ke liye Hindi boliye');
+    speak('हिंदी भाषा के लिए हिंदी बोलिए।', 'hi-IN', santooCard, ()=>{
+      show('For English language say English','For English, say English');
+      speak('For English language say English', 'en-IN', satyaCard, ()=>{
+        statusEl.textContent='Mic: Dobara bolo - Hindi ya English?';
+      });
+    });
+  });
+}
+
 function askLanguage(){
-  step='language';
-  setSpeech('Hi, main Santoo hu, Hindi bhasha ke liye Hindi boliye. For English language, say English.');
-  speak('Hi, main Santoo hu, Hindi bhasha ke liye Hindi boliye',true,'santoo',()=>{ speak('For English language, say English',false,'satya',()=>{ listenLoop(); }); });
+  step='waitLang';
+  show('Hi mai Santoo hu, Hindi bhasha ke liye Hindi boliye','Hi, Main Santoo Hu');
+  speak('Hi mai Santoo hu, Hindi bhasha ke liye Hindi boliye', 'hi-IN', santooCard, ()=>{
+    show('For English language say English','For English say English');
+    speak('For English language say English', 'en-IN', satyaCard, ()=>{
+      statusEl.textContent='Mic: Ab bolo - Hindi ya English?';
+    });
+  });
 }
-function askName(){
-  step='name';
-  if(lang==='hindi'){ setSpeech('Namaskar, main Santoo hu, aapka naam kya hai?'); speak('Namaskar, main Santoo hu, aapka naam kya hai?',true,'santoo',()=>listenLoop()); }
-  else { setSpeech("Hi, I am Satya, what's your name?"); speak("Hi, I am Satya, what's your name?",false,'satya',()=>listenLoop()); }
-}
-function listenLoop(){
-  if(isSpeaking) return;
-  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR) return;
-  if(recognition) try{recognition.abort()}catch(e){}
-  recognition=new SR();
-  if(step==='mic'||step==='language') recognition.lang='en-IN';
-  else recognition.lang=lang==='english'?'en-IN':'hi-IN';
-  recognition.continuous=false;
-  document.getElementById('micBtn').className='micBtn listening';
-  document.getElementById('statusText').innerText='🎤 Adhyapika ji sun rahi hain... Bolo!';
-  recognition.onresult=(e)=>{ let h=e.results[0][0].transcript.toLowerCase(); setHeard(h); handleVoice(h); };
-  recognition.onerror=()=>{ setTimeout(()=>{ if(!isSpeaking) listenLoop(); },1000); };
-  recognition.onend=()=>{ if(!isSpeaking && step!=='done'){ setTimeout(()=>listenLoop(),300); } };
-  try{ recognition.start(); }catch(e){ setTimeout(()=>listenLoop(),500); }
-}
-function handleVoice(h){
-  if(step==='mic'){
-    if(h.includes('mic')||h.includes('mike')||h.includes('open')||h.includes('kholo')||h.includes('start')){ askLanguage(); return; }
-    else { speak('Mic open boliye. Say open the mic.',true,'santoo',()=>listenLoop()); return; }
-  }
-  if(h.includes('namaskar')&&h.includes('santoo')){ lang='hindi'; speak('Namaskar! Main Santoo hu.',true,'santoo',()=>{step='language'; listenLoop();}); return; }
-  if((h.includes('hi')||h.includes('hello'))&&h.includes('satya')){ lang='english'; speak('Hello! I am Satya.',false,'satya',()=>{step='language'; listenLoop();}); return; }
-  if(step==='language'){
-    if(h.includes('hindi')||h.includes('हिंदी')){ lang='hindi'; askName(); return; }
-    if(h.includes('english')||h.includes('inglish')){ lang='english'; askName(); return; }
-    speak('Aapne koi jawab nahi diya. Hindi bhasha ke liye Hindi boliye.',true,'santoo',()=>{ speak('You did not answer. For English language, say English.',false,'satya',()=>listenLoop()); });
-    return;
-  }
-  if(step==='name'){
-    childName=h.replace('mera naam','').replace('my name is','').trim();
-    childName=childName.charAt(0).toUpperCase()+childName.slice(1);
-    step='done'; localStorage.setItem('bolo_name',childName); localStorage.setItem('bolo_lang',lang);
-    if(lang==='hindi'){ setSpeech('Namaskar '+childName+'! Step 1 Complete!'); speak('Namaskar '+childName+'! Bahut badhiya!',true,'santoo'); }
-    else { setSpeech('Hello '+childName+'! Step 1 Complete!'); speak('Hello '+childName+'! Step 1 complete!',false,'satya'); }
-    document.getElementById('doneBox').innerText='✅ STEP 1 DONE - Naam: '+childName+' | Language: '+lang;
-    return;
-  }
-}
-window.onload=()=>{ setTimeout(()=>{ startFlow(); },1000); setTimeout(()=>{ if(!started) startFlow(); },3000); };
-document.addEventListener('click',()=>{ if(!started) startFlow(); },{once:true});
+
+document.getElementById('startBtn').onclick = ()=>{
+  document.getElementById('startBtn').style.display='none';
+  document.getElementById('micBtn').style.display='inline-block';
+  step='waitMicOpen';
+  show('Mic open boliye','Santoo bol rahi hai...');
+  speak('Mic open boliye', 'hi-IN', santooCard, ()=>{
+    speak('Say open the mic', 'en-IN', satyaCard, ()=>{
+      statusEl.textContent='Mic: Ab bolo - "Mic open" ya "Open the mic"';
+      show('Mic open boliye | Say open the mic','Ab Mic dabao aur bolo');
+    });
+  });
+};
+
+document.getElementById('micBtn').onclick = ()=>{
+  if(isListening) return;
+  startRecognition();
+};
 </script>
 </body>
 </html>
