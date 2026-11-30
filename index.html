@@ -1,202 +1,167 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bolo Seekho</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#FFF7ED;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:10px}
-.top{width:100%;max-width:900px;text-align:center;padding:10px}
-.top h1{font-size:32px;color:#FF6B00}
-.card{width:100%;max-width:420px;background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px rgba(0,0,0,.1);border:3px solid #eee;height:460px;display:none;flex-direction:column}
-.card.show{display:flex}
-.card img{width:100%;height:360px;object-fit:cover;object-position:top center;display:block}
-.card h2{text-align:center;font-size:28px;margin:10px 0 2px}
-.card .role{text-align:center;color:#888;font-size:15px;padding-bottom:10px}
-.card.speaking{border-color:#FF6B00;box-shadow:0 0 0 3px #FF6B00,0 0 25px #FFB066}
-.mic-box{width:100%;max-width:900px;background:white;margin-top:14px;border-radius:20px;padding:18px;text-align:center}
-#speakText{font-size:22px;min-height:60px;font-weight:600}
-#speakText small{display:block;color:#FF6B00;margin-top:4px;font-size:15px;font-weight:400}
-#status{margin:10px 0;color:#666;font-size:15px}
-#heard{margin-top:10px;background:#FFF7ED;padding:12px;border-radius:12px;font-size:17px}
-#bigMic{width:90px;height:90px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:42px;margin:14px auto 0}
-#bigMic.on{background:#EF4444;color:white;animation:micPulse 1s infinite}
-@keyframes micPulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 18px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
-#startOverlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;color:white;cursor:pointer}
-#startOverlay h1{font-size:34px;color:#FFB066}
-#startOverlay p{font-size:20px;margin-top:16px;line-height:1.5}
-#startOverlay .big{margin-top:22px;background:#FF6B00;padding:18px 30px;border-radius:50px;font-size:24px;font-weight:800}
-.testBtn{background:#22C55E;color:white;border:none;padding:14px 22px;border-radius:50px;font-size:18px;font-weight:700;margin-top:12px}
-</style>
-</head>
-<body>
+// Bolo Seekho - voice-first learning prototype. No typing, only speaking and listening.
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const S=JSON.parse(localStorage.bs||'{}');
+S.prog=S.prog||{};S.sc=S.sc||{};S.use=S.use||{d:'',s:0};
+const save=()=>localStorage.bs=JSON.stringify(S);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let tok=0,V=[],rec=null,listening=false,QZ=false,cont=0;
+speechSynthesis.onvoiceschanged=()=>V=speechSynthesis.getVoices();V=speechSynthesis.getVoices();
 
-<div id="startOverlay" onclick="startApp()">
-<h1>🌸 Bolo Seekho 🌸</h1>
-<p>Blind bachon ke liye - Sirf Awaz Se Seekho<br>Screen pe <b>KAHIN BHI</b> ek baar touch karo</p>
-<div class="big">👆 KAHIN BHI TOUCH KARO</div>
-<p style="font-size:15px;color:#ccc;margin-top:12px">Touch karte hi Santoo bolegi</p>
-</div>
+// ---------- avatar ----------
+const AV=w=>`<svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="40" fill="#ffe0c8"/>${w=='satya'
+?'<path d="M18 60Q20 14 60 16Q100 14 102 60Q90 34 60 38Q30 34 18 60Z" fill="#2b5cff"/><path d="M30 22l8-14 8 12 10-16 8 16 10-12 6 14z" fill="#2b5cff"/>'
+:'<path d="M18 66Q16 14 60 14Q104 14 102 66Q96 34 60 34Q24 34 18 66Z" fill="#ff5fa2"/><circle cx="16" cy="70" r="12" fill="#ff5fa2"/><circle cx="104" cy="70" r="12" fill="#ff5fa2"/>'}
+<g class="eyes"><ellipse cx="45" cy="64" rx="7" ry="9" fill="#222"/><ellipse cx="75" cy="64" rx="7" ry="9" fill="#222"/><circle cx="47" cy="61" r="3" fill="#fff"/><circle cx="77" cy="61" r="3" fill="#fff"/></g>
+<circle cx="34" cy="80" r="6" fill="#ff9aa2" opacity=".6"/><circle cx="86" cy="80" r="6" fill="#ff9aa2" opacity=".6"/><ellipse class="mouth" cx="60" cy="86" rx="8" ry="3" fill="#c0392b"/></svg>`;
+const drawAv=()=>$('#av').innerHTML=AV(S.t);
+const talk=on=>$('#av').classList.toggle('talk',on);
+const mic=on=>{listening=on;$('#mic').classList.toggle('on',on)};
 
-<div class="top"><h1>🌸 Bolo Seekho 🌸</h1></div>
+// ---------- speech ----------
+function speak(x,l='hi'){return new Promise((ok,no)=>{const t=tok;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(x);u.lang=l=='en'?'en-IN':'hi-IN';
+ const v=V.find(v=>v.lang.replace('_','-')==u.lang)||V.find(v=>v.lang.startsWith(l=='en'?'en':'hi'));if(v)u.voice=v;
+ u.pitch=S.t=='satya'?.8:1.25;u.rate=.88;$('#cap').textContent=x;talk(true);
+ const end=()=>{talk(false);t==tok?ok():no('cancel')};u.onend=end;u.onerror=end;speechSynthesis.speak(u)})}
+// returns text (several guesses joined by |), '' if unclear, null if silent for 8 s
+function listen(l){return new Promise((ok,no)=>{const t=tok;if(!SR)return ok('');
+ const r=rec=new SR();r.lang=l=='en'?'en-IN':'hi-IN';r.maxAlternatives=3;let res=null,done=false;
+ const fin=()=>{if(done)return;done=true;clearTimeout(tm);mic(false);t==tok?ok(res):no('cancel')};
+ const tm=setTimeout(()=>{try{r.abort()}catch{}},8000);
+ r.onresult=e=>{res=[...e.results[0]].map(a=>a.transcript).join(' | ')};
+ r.onerror=e=>{if(e.error!='no-speech'&&e.error!='aborted')res=res??''};
+ r.onend=fin;mic(true);try{r.start()}catch{fin()}})}
+async function hear(l){const x=await listen(l);if(x){const s=x.toLowerCase();
+ if(/change language|language badl|bhasha badl|भाषा बदल/.test(s))throw'lang';
+ if(!QZ&&/\bmenu\b|\bhome\b|मेनू/.test(s))throw'home'}return x}
+// ask with the "not heard" rules: silence -> repeat softly, unclear -> ask again, 2 fails -> null
+async function get(q,l){let x;for(let i=0;i<2;i++){
+ if(!i)await speak(q,l);
+ else if(x===null){await speak('Koi baat nahi, phir se suno.','hi');await speak(q,l)}
+ else await speak('Mujhe sunai nahi diya, ek baar aur bolo?','hi');
+ x=await hear(l);if(x)return x}return null}
+function run(fn){tok++;speechSynthesis.cancel();try{rec&&rec.abort()}catch{}
+ fn().catch(e=>{if(e=='lang')run(async()=>{await pickLang();await home()});else if(e=='home')run(home);else if(e!='cancel')console.error(e)})}
 
-<div class="card show" id="santooCard"><img src="santoo.jpg"><h2>संतू | Santoo</h2><div class="role">अध्यापिका</div></div>
-<div class="card" id="satyaCard"><img src="satya.jpg"><h2>Satya</h2><div class="role">Teacher</div></div>
+// ---------- number and word matching (accents, Hindi, English, mixed) ----------
+const W={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,
+ek:1,do:2,teen:3,char:4,chaar:4,paanch:5,panch:5,chhe:6,che:6,chhah:6,saat:7,sat:7,aath:8,ath:8,nau:9,das:10,gyarah:11,barah:12,terah:13,chaudah:14,pandrah:15,solah:16,satrah:17,atharah:18,unnis:19,bees:20,ikkis:21,bais:22,teis:23,chaubis:24,pachchis:25,tees:30,chalis:40,pachas:50,saath:60,sattar:70,assi:80,nabbe:90,sau:100,
+एक:1,दो:2,तीन:3,चार:4,पांच:5,पाँच:5,छह:6,छः:6,सात:7,आठ:8,नौ:9,दस:10,ग्यारह:11,बारह:12,तेरह:13,चौदह:14,पंद्रह:15,सोलह:16,सत्रह:17,अठारह:18,उन्नीस:19,बीस:20,इक्कीस:21,बाईस:22,तेईस:23,चौबीस:24,पच्चीस:25,तीस:30,चालीस:40,पचास:50,साठ:60,सत्तर:70,अस्सी:80,नब्बे:90,सौ:100};
+function nums(s){const o=[];let c=null,tn=false;const fl=()=>{if(c!==null)o.push(c);c=null;tn=false};
+ for(const t of s.toLowerCase().match(/\d+|[\p{L}\p{M}]+/gu)||[]){
+  if(/^\d/.test(t)){fl();o.push(+t);continue}
+  if(/^hundre?d$/.test(t)){c=(c||1)*100;tn=false;continue}
+  const n=W[t]??W[t.replace(/s$/,'')];if(n===undefined){fl();continue}
+  if(c!==null&&((tn&&n<10)||(c>=100&&c%100==0&&n<100))){c+=n;tn=n>=20&&n%10==0}else{fl();c=n;tn=n>=20&&n<100&&n%10==0}}
+ fl();return o}
+const hit=(q,x)=>q.num!==undefined?(nums(x).includes(q.num)?0:-1):q.a.findIndex(a=>x.toLowerCase().includes(a));
+const EN=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],TY=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const words=n=>n<20?EN[n]:n<100?TY[n/10|0]+(n%10?' '+EN[n%10]:''):EN[n/100|0]+' hundred'+(n%100?' '+words(n%100):'');
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 
-<div class="mic-box">
-<div id="speakText">Touch karo, Santoo bolegi ❤️</div>
-<div id="status">Mic: Band hai</div>
-<div id="heard">Tumne bola: -</div>
-<div id="bigMic">🎤</div>
-<div id="micLabel">Mic Band Hai</div>
-<button class="testBtn" onclick="testAwaz()">🔊 AWAZ TEST KARO</button>
-</div>
+// ---------- content ----------
+const HM=['','एकम','दूनी','तिया','चौके','पंजे','छक्के','सत्ते','अट्ठे','नौ','दहाई'],HR=['','ekam','dooni','tiya','chauke','panje','chhakke','satte','atthe','nau','dahai'];
+const HI=[['क','कमल','kamal','lotus'],['ख','खरगोश','khargosh','rabbit'],['ग','गाय','gaay','cow'],['घ','घर','ghar','house'],['च','चम्मच','chammach','spoon'],['छ','छतरी','chhatri','umbrella'],['ज','जहाज','jahaz','ship'],['झ','झंडा','jhanda','flag'],['ट','टमाटर','tamatar','tomato'],['ड','डमरू','damru','drum'],['त','तरबूज','tarbooz','watermelon'],['द','दरवाज़ा','darwaza','door'],['न','नल','nal','tap'],['प','पतंग','patang','kite'],['फ','फल','phal','fruit'],['ब','बकरी','bakri','goat'],['म','मछली','machhli','fish'],['र','रथ','rath','chariot'],['ल','लड्डू','laddu','laddu'],['व','वन','van','forest']];
+const AL=[['A','apple'],['B','ball'],['C','cat'],['D','dog'],['E','elephant'],['F','fish'],['G','goat'],['H','hat'],['I','ice'],['J','jug'],['K','kite'],['L','lion'],['M','mango'],['N','nest'],['O','orange'],['P','parrot'],['Q','queen'],['R','rabbit'],['S','sun'],['T','tree'],['U','umbrella'],['V','van'],['W','watch'],['X','xylophone'],['Y','yak'],['Z','zebra']];
+const cap=w=>w[0].toUpperCase()+w.slice(1);
+const SEC={
+ maths:{n:20,ic:'🔢',cls:'m',name:'Maths',lang:()=>S.lang,
+  lec(i,L){const n=i+1,line=m=>L=='en'?`${cap(words(n))} ${words(m)}s are ${words(n*m)}.`:L=='hi'?`${n} ${HM[m]} ${n*m}`:`${n} ${HR[m]} ${n*m}`;
+   const pc=a=>[1,2,3,4,5].map(k=>line(a+k));
+   const qs=shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0,5).map(m=>({num:n*m,say:n*m,
+    q:L=='en'?`What is ${n} times ${m}?`:L=='hi'?`${n} गुणा ${m} कितने होते हैं?`:`${n} times ${m} kitne hote hain?`,h:`${n} ko ${m} baar jodkar dekho.`}));
+   return{intro:L=='en'?`Let us learn the table of ${n}.`:L=='hi'?`आज हम ${n} का पहाड़ा सीखेंगे।`:`Chalo, aaj ${n} ka table yaad karte hain!`,pieces:[pc(0),pc(5)],qs}}},
+ hi:{n:4,ic:'📖',cls:'h',name:'Hindi',lang:()=>'hi',
+  lec(i){const g=HI.slice(i*5,i*5+5);return{intro:'आज हम वर्णमाला सीखेंगे।',pieces:[g.map(x=>`${x[0]} से ${x[1]}।`)],
+   qs:shuffle(g).map(x=>({a:[x[1],x[2],x[3]],x:[x[3]],say:x[1],c:x[1],q:`${x[0]} से क्या बनता है?`,h:`Ye ${x[0]} se shuru hota hai, jaise ${x[2][0]}...`}))}}},
+ en:{n:5,ic:'🔤',cls:'e',name:'English',lang:()=>'en',
+  lec(i){const g=AL.slice(i*5,i*5+(i==4?6:5));return{intro:'Today we learn the alphabets.',pieces:[g.map(x=>`${x[0]} for ${cap(x[1])}.`)],
+   qs:shuffle(g).slice(0,5).map(x=>({a:[x[1]],say:x[1],q:`${x[0]} for what?`,h:`It starts with the sound ${x[0]}. Think of a thing you know.`}))}}}};
+const lang=s=>SEC[s].lang();
 
-<script>
-let step='start', recognition=null, isListening=false, started=false, isSpeaking=false, lastSpeakEnd=0, childName='';
-const speakText=document.getElementById('speakText');
-const statusEl=document.getElementById('status');
-const heardEl=document.getElementById('heard');
-const bigMic=document.getElementById('bigMic');
-const micLabel=document.getElementById('micLabel');
-const santooCard=document.getElementById('santooCard');
-const satyaCard=document.getElementById('satyaCard');
+// ---------- screens ----------
+const $v=h=>$('#v').innerHTML=h;
+const tile=(c,i,t,s)=>`<button class="t ${c}" data-go="${s}">${i}<small>${t}</small></button>`;
+function homeView(){$v(`<h1>${S.name||''} 👋</h1><div class="grid">${Object.entries(SEC).map(([k,s])=>tile(s.cls,s.ic,s.name,k)).join('')}</div><div class="row"><button class="t g" data-go="_lang" style="font-size:1.6rem">🌐 ${{hi:'Hindi',en:'English',hl:'Hinglish'}[S.lang]||''}</button></div>`)}
+function listView(sec){const p=S.prog[sec]||1;$v(`<h1>${SEC[sec].ic} ${SEC[sec].name}</h1><div class="grid">${Array.from({length:SEC[sec].n},(_,i)=>`<button class="t ${i>=p?'lock':i<p-1?'done':SEC[sec].cls}" data-lec="${sec}:${i}" style="font-size:1.8rem">${i>=p?'🔒':i<p-1?'✔️':'▶️'}<small>${sec=='hi'?HI[i*5][0]+'–'+HI[i*5+4][0]:sec=='en'?AL[i*5][0]+'–'+AL[Math.min(i*5+4,25)][0]:i+1}</small></button>`).join('')}</div>`)}
+const dots=r=>r.map(x=>x=='ok'?'✅':x=='bad'?'❌':'➖').join('');
+function quizView(r,tot){$v(`<h1>🎤 Quiz ${Math.min(r.length+1,tot)}/${tot}</h1><div class="dots">${dots(r)}</div>`)}
+function resView(sec,i,r,sc,a){const hi=Math.max(...a),lo=Math.min(...a),avg=(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1);
+ $v(`<h1>${sc}/5 ⭐</h1>${r.map((x,k)=>`<div class="r ${x=='ok'?'ok':x=='bad'?'no':'sk'}">${k+1}. ${x=='ok'?'✔':x=='bad'?'✘':'–'}</div>`).join('')}
+ <div class="chips"><b style="background:#22a863"><i>🔼 ${hi}</i>Highest</b><b style="background:#d62828"><i>🔽 ${lo}</i>Lowest</b><b style="background:#f28c1b"><i>➖ ${avg}</i>Average</b></div>
+ <div class="row"><button class="t p" data-lec="${sec}:${i}">🔁</button><button class="t h" data-lec="${sec}:${i+1}">➡️</button><button class="t g" data-go="_home">🏠</button></div>`);return{hi,lo,avg}}
+function lockView(){const h=Math.ceil(((S.lock||0)-Date.now())/36e5);$v(`<div class="big">🌙</div><h1>Kal milte hain!</h1><p>${h}h</p>`);$('#mic').style.display='none'}
 
-function setMicUI(on, label){
-  bigMic.classList.remove('on'); if(on) bigMic.classList.add('on');
-  micLabel.textContent=label||(on?'Mic ON Hai - Ab Bolo!':'Mic Band Hai - Teacher Bol Rahi Hai');
-}
-function showTeacher(who){
-  santooCard.classList.remove('show'); satyaCard.classList.remove('show');
-  if(who==='santoo') santooCard.classList.add('show'); else satyaCard.classList.add('show');
-}
-function stopMic(){ if(recognition){ try{recognition.abort();}catch(e){} } isListening=false; setMicUI(false); }
-function unlockAwaz(){ try{ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u); speechSynthesis.resume(); }catch(e){} }
+// ---------- flows ----------
+async function pickLang(){$v(`<h1>🌐</h1><div class="grid"><button class="t m" data-lang="hi">हि<small>Hindi</small></button><button class="t e" data-lang="en">En<small>English</small></button><button class="t p" data-lang="hl">Hi+En<small>Hinglish</small></button></div>`);
+ const x=await get('Hindi, English ya Hinglish?','hi'),s=(x||'').toLowerCase();
+ S.lang=/hinglish|mix|हिंग्लिश/.test(s)?'hl':/hindi|हिंदी|हिन्दी/.test(s)?'hi':/english|इंग्लिश|अंग्रेज/.test(s)?'en':'hl';save();await speak('Theek hai!','hi')}
+async function home(){QZ=false;homeView();
+ for(let i=0;i<2;i++){const x=await get('Aaj kya seekhna hai? Maths, Hindi ya English?','hi');if(!x)return;const s=x.toLowerCase();
+  const k=/math|maths|ganit|गणित|मैथ/.test(s)?'maths':/english|इंग्लिश|अंग्रेज/.test(s)?'en':/hindi|हिंदी|हिन्दी/.test(s)?'hi':null;if(k)return section(k)}}
+async function section(sec){QZ=false;listView(sec);const p=S.prog[sec]||1;
+ for(let i=0;i<2;i++){const x=await get(sec=='maths'?'Kaun si table? Number bolo, ya agla bolo.':'Kaun sa lecture? Number bolo, ya agla bolo.','hi');if(!x)return;
+  const s=x.toLowerCase(),n=nums(s)[0];let k=/agla|next|अगला|start|shuru/.test(s)?p-1:n?n-1:-1;
+  if(k>=0&&k<SEC[sec].n){if(k<p)return lecture(sec,k);await speak('Pehle pichhle lecture poore karo.','hi')}}}
+async function lecture(sec,i){QZ=false;const L=lang(sec),d=SEC[sec].lec(i,L),cue=['Ab tum bolo.','Phir se bolo.','Ek aur baar.'];
+ $v(`<div class="big">${SEC[sec].ic}</div>`);await speak(d.intro,L);
+ for(const piece of d.pieces){for(const line of piece){await speak(line,L);
+   for(let k=0;k<3;k++){await speak(cue[k],'hi');const x=await hear(L);if(x===null)await speak(line,L)}}
+  await speak('Shabaash!','hi')}
+ S.prog[sec]=Math.max(S.prog[sec]||1,i+2);save();
+ $('#toy').hidden=false;await speak('Hurray! You completed your lecture!','en');$('#toy').hidden=true;
+ return quiz(sec,i,d.qs)}
+async function reveal(q,L,gentle){const t=gentle?'':'Koi baat nahi! ';
+ await speak(L=='en'?`The answer is ${q.say}. Now you say it.`:L=='hi'?`${t}सही जवाब है ${q.say}। अब तुम बोलो।`:`${t}Sahi jawab hai ${q.say}. Ab tum bolo.`,L=='en'?'en':'hi');await hear(L)}
+async function quiz(sec,i,qs){QZ=true;const L=lang(sec),r=[];
+ await speak(L=='en'?'Now a quiz. Five questions. Answer aloud!':'Ab quiz! 5 sawaal. Bolkar jawab do!',L=='en'?'en':'hi');
+ for(const q of qs){quizView(r,qs.length);let a=await get(q.q,L),st,m=a?hit(q,a):-1;
+  if(a===null){st='skip';await reveal(q,L,true)}
+  else if(m>=0)st='ok';
+  else{await speak('Koi baat nahi! Ek hint: '+q.h,'hi');a=await get('Ek baar aur try karo.','hi');m=a?hit(q,a):-1;
+   if(m>=0)st='ok';else if(a===null){st='skip';await reveal(q,L,true)}else{st='bad';await reveal(q,L,false)}}
+  if(st=='ok'){await speak(shuffle(['Bilkul sahi!','Wah!','Shabaash!'])[0],'hi');
+   if(q.x&&q.x.includes(q.a[m]))await speak(`Hindi mein kehte hain ${q.c}.`,'hi')}
+  r.push(st)}
+ QZ=false;const sc=r.filter(x=>x=='ok').length,a=S.sc[sec]=(S.sc[sec]||[]).concat(sc);save();
+ const g=resView(sec,i,r,sc,a);
+ const pr=sc==5?'Excellent!':sc==4?'Great!':sc==0?"It's okay, let's learn again.":'Wow, good try!';
+ await speak(pr+` Tumhara score hai ${sc} out of 5. `+r.map((x,k)=>`Sawaal ${k+1}: ${x=='ok'?'sahi':x=='bad'?'galat':'sunai nahi diya'}.`).join(' ')+` Sabse zyada ${g.hi}, sabse kam ${g.lo}, average ${g.avg}.`,'hi');
+ for(let k=0;k<2;k++){const x=await get('Dobara karein, agla lecture, ya menu?','hi');if(!x)break;
+  if(/dobara|again|repeat|phir|दोबारा|फिर/i.test(x))return lecture(sec,i);
+  if(/agla|next|अगला|aage|आगे/i.test(x))return i+1<SEC[sec].n?lecture(sec,i+1):section(sec);
+  if(/menu|home|मेनू/i.test(x))return home()}}
+async function onboard(){
+ if(S.name&&S.t&&S.lang){await speak(`Welcome back, ${S.name}!`,'hi');return home()}
+ S.t=S.t||'santoo';drawAv();
+ const x=await get('Hi! Main Santoo hoon. Tumhara naam kya hai?','hi');
+ S.name=((x||'').split('|')[0].replace(/mera naam|my name is|naam|hai|hoon|मेरा नाम|है/gi,'').trim())||'dost';save();
+ $v(`<h1>👩 / 👦</h1><div class="grid" style="grid-template-columns:1fr 1fr"><button class="t p" data-t="santoo">${AV('santoo')}<small>Santoo</small></button><button class="t e" data-t="satya">${AV('satya')}<small>Satya</small></button></div>`);
+ const y=await get(`Nice to meet you ${S.name}! Santoo ya Satya, kaun si teacher chahiye?`,'hi');
+ S.t=/satya|सत्य/i.test(y||'')?'satya':'santoo';save();drawAv();await speak(`Main ${cap(S.t)} hoon. Chalo shuru karte hain!`,'hi');
+ await pickLang();return home()}
 
-// Queue - ek baar me ek hi bolega, loop nahi hoga
-let queue=[], speakingQueue=false;
-function speak(text, langCode, who, onEnd){
-  queue.push({text,langCode,who,onEnd});
-  if(!speakingQueue) playNext();
-}
-function playNext(){
-  if(queue.length===0){ speakingQueue=false; return; }
-  speakingQueue=true;
-  let item=queue.shift();
-  stopMic(); isSpeaking=true;
-  speechSynthesis.cancel(); speechSynthesis.resume();
-  document.querySelectorAll('.card').forEach(c=>c.classList.remove('speaking'));
-  showTeacher(item.who);
-  let card = item.who==='santoo'?santooCard:satyaCard;
-  card.classList.add('speaking');
-  const u=new SpeechSynthesisUtterance(item.text);
-  u.lang=item.langCode; u.rate=0.92; u.volume=1;
-  let voices=speechSynthesis.getVoices();
-  let v=voices.find(v=>v.lang && v.lang.toLowerCase().includes('hi'));
-  if(v && item.langCode.includes('hi')) u.voice=v;
-  u.onend=()=>{
-    card.classList.remove('speaking'); isSpeaking=false; lastSpeakEnd=Date.now();
-    if(item.onEnd) item.onEnd();
-    if(queue.length>0){ setTimeout(playNext, 400); }
-    else { setTimeout(()=>{ if(started) startRecognition(); }, 2000); }
-  };
-  u.onerror=()=>{ card.classList.remove('speaking'); isSpeaking=false; lastSpeakEnd=Date.now(); if(queue.length>0) setTimeout(playNext,400); else setTimeout(()=>{if(started) startRecognition();},2000); };
-  speechSynthesis.speak(u);
-}
-function show(t,sub=''){speakText.innerHTML=t+(sub?`<small>${sub}</small>`:'');}
-function testAwaz(){ unlockAwaz(); speak('Namaste! Awaz aa rahi hai! Main Santoo hu!','hi-IN','santoo'); }
+// ---------- tap fallback (big icons) ----------
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go)run(b.dataset.go=='_home'?home:b.dataset.go=='_lang'?async()=>{await pickLang();await home()}:()=>section(b.dataset.go));
+ else if(b.dataset.lec){const[s,i]=b.dataset.lec.split(':');if(+i<(S.prog[s]||1)&&+i<SEC[s].n)run(()=>lecture(s,+i))}
+ else if(b.dataset.lang){S.lang=b.dataset.lang;save();run(home)}
+ else if(b.dataset.t){S.t=b.dataset.t;save();drawAv();run(async()=>{await pickLang();await home()})}});
+$('#mic').onclick=()=>{if(!S.started){S.started=1;save();try{Notification.requestPermission()}catch{}run(onboard)}
+ else if(listening){try{rec.stop()}catch{}}else speechSynthesis.cancel()};
 
-// Naam saaf karna - "mera naam Shivangi hai" se sirf "Shivangi" nikalna
-function cleanName(txt){
-  let n=txt.replace(/mera naam|my name is|my name|mera naan|naam hai|hai|mera|main|i am|i'm|am/g,'').trim();
-  n=n.replace(/[^a-zA-Z\u0900-\u097F ]/g,'').trim();
-  if(n.length>20) n=n.split(' ').slice(-1)[0];
-  if(!n) n=txt;
-  // Pehla akshar bada
-  return n.charAt(0).toUpperCase()+n.slice(1);
-}
+// ---------- healthy-use limits ----------
+const FAST=/fast/.test(location.search)?600:1;
+function lockNow(){S.lock=Date.now()+864e5;save();run(async()=>{lockView();await speak('Aaj ke liye bas! Kal milte hain.','hi')})}
+function rest(){const m='Ab thoda rest lo aur bahar outdoor game khelo, ye tumhare mind ke liye achha hai.';
+ try{new Notification('Bolo Seekho',{body:m})}catch{}run(async()=>{await speak(m,'hi');await home()})}
+setInterval(()=>{if(document.hidden||!S.started)return;const now=Date.now(),d=new Date().toDateString();
+ if(S.lock){if(now<S.lock){lockView();return}S.lock=0;S.use={d,s:0};$('#mic').style.display='';run(home)}
+ if(S.use.d!=d)S.use={d,s:0};S.use.s+=FAST;cont+=FAST;
+ if(S.use.s>=18000)return lockNow();if(cont>=7200){cont=0;rest()}save()},1000);
 
-function startRecognition(){
-  if(isSpeaking || speakingQueue) return;
-  if(Date.now()-lastSpeakEnd < 1800){ setTimeout(startRecognition, 700); return; }
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){ statusEl.textContent='Chrome me kholo'; return; }
-  if(isListening) return;
-  if(recognition) try{recognition.abort();}catch(e){}
-  recognition=new SR();
-  recognition.lang = (step==='askedNameEnglish'||step==='lectureEnglish')?'en-IN':'hi-IN';
-  recognition.interimResults=false; recognition.continuous=false;
-  recognition.onstart=()=>{ isListening=true; setMicUI(true); statusEl.textContent='Mic: Sun raha hu... Bolo!'; };
-  recognition.onend=()=>{
-    isListening=false;
-    if(started && !isSpeaking && !speakingQueue){ setTimeout(()=>{ if(started && !isSpeaking && !speakingQueue) startRecognition(); }, 1200); }
-  };
-  recognition.onresult=(e)=>{
-    const txt=e.results[0][0].transcript.toLowerCase().trim();
-    if(txt.includes('mic open')||txt.includes('open the mic')||txt.includes('hindi bhasha')||txt.includes('for english')||txt.includes('mai santoo')||txt.includes('screen pe')) return;
-    if(Date.now()-lastSpeakEnd < 2000) return;
-    heardEl.textContent='Tumne bola: '+txt;
-    handleAnswer(txt);
-  };
-  recognition.onerror=(e)=>{ statusEl.textContent='Mic: '+e.error; };
-  try{recognition.start();}catch(e){}
-}
-
-function handleAnswer(txt){
-  if(step==='waitLang'){
-    if(txt.includes('hindi')||txt.includes('हिंदी')||txt.includes('hind')){
-      step='askedNameHindi';
-      show('नमस्कार मेरा नाम संतू है। तुम्हारा नाम क्या है।','Namaskar Mera Naam Santoo Hai');
-      speak('नमस्कार मेरा नाम संतू है। तुम्हारा नाम क्या है।','hi-IN','santoo');
-    } else if(txt.includes('english')||txt.includes('angrezi')||txt.includes('inglish')||txt.includes('inglis')){
-      step='askedNameEnglish';
-      show("Hi! My name is Satya. What is your name?",'Hi! My Name Is Satya');
-      speak("Hi! My name is Satya. What is your name?",'en-IN','satya');
-    } else {
-      show('Samajh nahi aaya, Hindi ya English bolo','Dobara bolo');
-      speak('Samajh nahi aaya. Hindi ke liye Hindi bolo. English ke liye English bolo.','hi-IN','santoo');
-    }
-  }
-  else if(step==='askedNameHindi'){
-    childName=cleanName(txt);
-    step='lectureHindi';
-    show('बहुत प्यारा नाम है '+childName+'!','Bahut Pyara Naam Hai');
-    speak('बहुत प्यारा नाम है '+childName+'!','hi-IN','santoo',()=>{
-      show('Chalo '+childName+', ab padhai shuru karte hai!','Chalo Padhai Shuru Karte Hai');
-      speak('Chalo '+childName+', ab padhai shuru karte hai! Aaj hum ginti seekhenge. Mere saath bolo. Ek, Do, Teen, Chaar, Paanch. Bahut achhe!','hi-IN','santoo');
-    });
-  }
-  else if(step==='askedNameEnglish'){
-    childName=cleanName(txt);
-    step='lectureEnglish';
-    show('Ok '+childName+', lets study!','Ok Lets Study');
-    speak('Ok '+childName+', lets study!','en-IN','satya',()=>{
-      show('Today we will learn A B C! Repeat after me. A, B, C, D! Very good '+childName+'!','Today We Learn ABC');
-      speak('Today we will learn A B C! Repeat after me. A, B, C, D! Very good '+childName+'!','en-IN','satya');
-    });
-  }
-}
-
-// SHURUAT WALI VOICE - Touch karte hi bolegi
-function startApp(){
-  if(started) return; started=true;
-  unlockAwaz();
-  document.getElementById('startOverlay').style.display='none';
-  step='waitLang';
-  show('Screen pe kahin bhi ek baar touch karo...','Welcome!');
-  // 1. Pehle touch wali voice, 2. Phir language pucho
-  speak('Screen pe kahin bhi ek baar touch karo. Main tumhari teacher hu.','hi-IN','santoo',()=>{
-    show('Hi mai Santoo hu, Hindi ke liye Hindi bolo','Hi Main Santoo Hu');
-    speak('Hi mai Santoo hu, Hindi bhasha ke liye Hindi boliye','hi-IN','santoo',()=>{
-      show('For English say English','For English Say English');
-      speak('For English language say English','en-IN','satya');
-    });
-  });
-}
-if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged=()=>{ speechSynthesis.getVoices(); }; }
-document.addEventListener('touchstart',()=>{ if(!started) startApp(); });
-document.addEventListener('click',()=>{ if(!started) startApp(); });
-</script>
-</body>
-</html>
+// ---------- boot ----------
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+S.t=S.t||'santoo';drawAv();
+if(S.lock&&Date.now()<S.lock)lockView();
+else{$v(`<h1>Bolo Seekho</h1><p style="font-size:1.4rem">🎤 Dabao aur bolo!</p>`);if(!SR)$('#cap').textContent='Please open in Chrome or Edge for voice.'}
