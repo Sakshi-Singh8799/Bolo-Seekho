@@ -1,59 +1,197 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bolo Seekho</title>
 <style>
-body{font-family:Arial;text-align:center;background:#FFF8E1;padding:20px}
-h1{color:#FF6B00;font-size:32px}
-button{padding:15px 25px;margin:10px;font-size:20px;border:none;border-radius:15px;cursor:pointer}
-.hindi{background:#FF9800;color:white}
-.eng{background:#2196F3;color:white}
-.card{background:white;padding:20px;border-radius:20px;max-width:500px;margin:auto;box-shadow:0 4px 10px #ccc}
-input{padding:12px;font-size:18px;border-radius:10px;border:1px solid #ccc;width:80%}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{height:100vh;overflow:hidden;background:linear-gradient(180deg,#1a237e 0%,#283593 35%,#2e7d32 100%);color:white}
+#app{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px;text-align:center;position:relative}
+.garden{position:absolute;bottom:0;left:0;right:0;font-size:42px;display:flex;justify-content:space-around;opacity:.95}
+.clouds{position:absolute;top:10px;left:0;right:0;font-size:30px;display:flex;justify-content:space-around;animation:float 6s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.logo{font-size:42px;font-weight:900;margin-top:10px;text-shadow:0 4px 10px rgba(0,0,0,.4)}
+.logo span{color:#ffeb3b}
+.sub{font-size:16px;opacity:.9;margin-top:4px}
+.chars{display:flex;gap:16px;justify-content:center;width:100%;margin-top:10px}
+.card{flex:1;max-width:190px;background:rgba(255,255,255,.95);color:#1a237e;border-radius:24px;padding:16px 10px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+.card.active{border:4px solid #ffeb3b;transform:scale(1.03)}
+.avatar{font-size:72px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.name{font-size:20px;font-weight:800}
+.role{font-size:13px;color:#666}
+.speechBox{background:white;color:#222;border-radius:20px;padding:16px;width:100%;max-width:420px;min-height:90px;font-size:19px;font-weight:600;line-height:1.4;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.speechBox small{display:block;font-size:13px;color:#777;margin-top:6px;font-weight:400}
+.micBtn{width:90px;height:90px;border-radius:50%;border:4px solid white;background:#ff4081;font-size:40px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4);margin:10px 0}
+.micBtn.listening{background:#00e676;animation:pulse 1s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+.status{font-size:14px;background:rgba(0,0,0,.35);padding:6px 14px;border-radius:20px}
+.btn{padding:12px 22px;border:none;border-radius:25px;background:#ffeb3b;color:#1a237e;font-weight:800;font-size:16px;cursor:pointer;margin:4px}
+.homeGrid{display:none;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:420px}
+.homeGrid div{background:white;color:#1a237e;border-radius:18px;padding:18px 8px;font-weight:800;font-size:17px;cursor:pointer}
 </style>
 </head>
 <body>
-<h1>🎤 Bolo Seekho</h1>
-<div class="card" id="box">
-<h2>Hello! Which language would you like to choose?</h2>
-<h2>Namaste! Aap kaunsi language choose karna chahenge?</h2>
-<button class="hindi" onclick="choose('Hindi')">Hindi - Santoo</button>
-<button class="eng" onclick="choose('English')">English - Satya</button>
+<div id="app">
+<div class="clouds"><span>☁️</span><span>🦋</span><span>☁️</span><span>🌸</span><span>☁️</span></div>
+<div>
+<div class="logo">BOLO <span>SEEKHO</span></div>
+<div class="sub" id="subTitle">बोलकर सीखें • Learn by Speaking</div>
+</div>
+
+<div class="chars">
+<div class="card" id="santooCard"><div class="avatar">👧🏻</div><div class="name">Santoo</div><div class="role">हिन्दी • Hindi</div></div>
+<div class="card" id="satyaCard"><div class="avatar">👦🏻</div><div class="name">Satya</div><div class="role">English • अंग्रेज़ी</div></div>
+</div>
+
+<div class="speechBox" id="speechBox">नमस्ते! शुरू करने के लिए नीचे माइक दबाइए।<small>Hello! Press mic to start.</small></div>
+
+<div id="homeGrid" class="homeGrid">
+<div onclick="learn('पहाड़ा')">🔢 पहाड़ा<br><small>Tables</small></div>
+<div onclick="learn('वर्णमाला')">🔤 वर्णमाला<br><small>Alphabets</small></div>
+<div onclick="learn('कहानी')">📖 कहानी<br><small>Story</small></div>
+<div onclick="learn('कविता')">🎵 कविता<br><small>Rhymes</small></div>
+</div>
+
+<button class="micBtn" id="micBtn" onclick="startListening()">🎤</button>
+<div class="status" id="status">🎤 Mic बंद है • Mic is OFF</div>
+<div><button class="btn" onclick="startFlow()">▶️ शुरू करें / Start</button></div>
+<div class="garden"><span>🌳</span><span>🌷</span><span>🌻</span><span>🌳</span><span>🦋</span><span>🌷</span><span>🌳</span></div>
 </div>
 
 <script>
-let lang="";
-function speak(text, isFemale){
-  let u = new SpeechSynthesisUtterance(text);
-  u.lang = lang==='Hindi' ? 'hi-IN' : 'en-IN';
-  u.pitch = isFemale ? 1.4 : 0.7;
-  u.rate = 0.9;
+let step='start', lang='', childName='', recognition=null;
+let hindiVoice=null, englishVoice=null;
+
+function pickVoices(){
+  let voices=speechSynthesis.getVoices();
+  hindiVoice=voices.find(v=>v.lang.includes('hi'))||voices.find(v=>v.name.includes('Hindi'))||voices[0];
+  englishVoice=voices.find(v=>v.lang==='en-IN')||voices.find(v=>v.lang.startsWith('en'))||voices[0];
+}
+speechSynthesis.onvoiceschanged=pickVoices; pickVoices();
+
+function speak(text, isHindi, cb){
+  speechSynthesis.cancel();
+  let u=new SpeechSynthesisUtterance(text);
+  u.lang=isHindi?'hi-IN':'en-IN';
+  u.voice=isHindi?hindiVoice:englishVoice;
+  u.rate=0.9; u.pitch=1.25; u.volume=1;
+  u.onend=()=>{ if(cb) cb(); };
   speechSynthesis.speak(u);
 }
-function choose(l){
-  lang=l;
-  if(l==='Hindi'){
-    speak("Namaste dost! Mera naam Santoo hai. Tumhara naam kya hai?", true);
-    document.getElementById('box').innerHTML = `<h2>Namaste! Mera naam Santoo hai.</h2><p>Tumhara naam kya hai?</p><input id="name" placeholder="Apna naam likho"><br><br><button class="hindi" onclick="greet()">Aage Badho</button>`;
+function setText(hi,en){ document.getElementById('speechBox').innerHTML=hi+'<small>'+en+'</small>'; }
+function setStatus(t){ document.getElementById('status').innerText=t; }
+
+function startFlow(){
+  step='mic';
+  setText('माइक चालू करने के लिए, माइक चालू बोलिए।','To turn on the mic, say Mic On.');
+  speak('माइक चालू करने के लिए, माइक चालू बोलिए।',true,()=>{
+    speak('To turn on the mic, say Mic On.',false,()=>{ startListening(); });
+  });
+}
+
+function startListening(){
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ alert('Is browser me voice nahi chalega. Chrome me kholo.'); return; }
+  if(recognition) recognition.stop();
+  recognition=new SR();
+  recognition.lang=(step==='mic'||step==='lang')?'hi-IN':(lang==='hindi'?'hi-IN':'en-IN');
+  recognition.interimResults=false; recognition.continuous=false;
+  document.getElementById('micBtn').classList.add('listening');
+  setStatus('🎤 सुन रहे हैं... बोलिए / Listening...');
+  recognition.onresult=(e)=>{
+    let heard=e.results[0][0].transcript.toLowerCase().trim();
+    document.getElementById('micBtn').classList.remove('listening');
+    handleHeard(heard);
+  };
+  recognition.onerror=()=>{ document.getElementById('micBtn').classList.remove('listening'); setStatus('फिर से बोलिए / Please speak again'); };
+  recognition.onend=()=>{ document.getElementById('micBtn').classList.remove('listening'); };
+  recognition.start();
+}
+
+function handleHeard(heard){
+  console.log(step,heard);
+  if(step==='mic'){
+    if(heard.includes('mic')||heard.includes('माइक')||heard.includes('on')||heard.includes('चालू')||heard.includes('start')||heard.includes('शुरू')){
+      setStatus('✅ Mic On हो गया!');
+      askLanguage();
+    } else { speak('मुझे समझ नहीं आया, कृपया फिर से बोलिए, माइक चालू बोलिए।',true,()=>startListening()); }
+    return;
+  }
+  if(step==='lang'){
+    if(heard.includes('hindi')||heard.includes('हिन्दी')||heard.includes('हिंदी')){
+      lang='hindi'; document.getElementById('santooCard').classList.add('active');
+      speak('बहुत बढ़िया! हिन्दी में सीखते हैं।',true,()=>askName());
+    } else if(heard.includes('english')||heard.includes('इंग्लिश')||heard.includes('अंग्रेज')){
+      lang='english'; document.getElementById('satyaCard').classList.add('active');
+      speak('Great! Let us learn in English.',false,()=>askName());
+    } else {
+      if(lang==='' ){
+        speak('मुझे समझ नहीं आया, कृपया फिर से बोलिए।',true,()=>{
+          speak('I did not understand, please say again.',false,()=>startListening());
+        });
+      }
+    }
+    return;
+  }
+  if(step==='name'){
+    if(heard.length<2){ askNameAgain(); return; }
+    childName=heard.replace('mera naam','').replace('my name is','').replace('मेरा नाम','').trim();
+    childName=childName.charAt(0).toUpperCase()+childName.slice(1);
+    greet();
+    return;
+  }
+}
+
+function askLanguage(){
+  step='lang';
+  setText('हिन्दी के लिए, हिन्दी बोलिए।','For English, say English.');
+  speak('हिन्दी के लिए, हिन्दी बोलिए।',true,()=>{
+    speak('For English, say English.',false,()=>startListening());
+  });
+}
+
+function askName(){
+  step='name';
+  if(lang==='hindi'){
+    setText('आपका नाम क्या है?','What is your name?');
+    speak('आपका नाम क्या है?',true,()=>startListening());
   } else {
-    speak("Hello friend! My name is Satya. What is your name?", false);
-    document.getElementById('box').innerHTML = `<h2>Hello! My name is Satya.</h2><p>What is your name?</p><input id="name" placeholder="Write your name"><br><br><button class="eng" onclick="greet()">Next</button>`;
+    setText('What is your name?','आपका नाम क्या है?');
+    speak('What is your name?',false,()=>startListening());
+  }
+}
+function askNameAgain(){
+  if(lang==='hindi'){
+    setText('मुझे समझ नहीं आया, कृपया फिर से बताइए, आपका नाम क्या है?','Please tell again');
+    speak('मुझे समझ नहीं आया, कृपया फिर से बताइए, आपका नाम क्या है?',true,()=>startListening());
+  } else {
+    setText('Sorry, I did not understand. Please tell me again, what is your name?','');
+    speak('Sorry, I did not understand. Please tell me again, what is your name?',false,()=>startListening());
   }
 }
 function greet(){
-  let n = document.getElementById('name').value || "Dost";
-  if(lang==='Hindi'){
-    speak("Wah "+n+"! Tumse milke bahut khushi hui! Chalo aaj milke padhai karte hain. Maths ke liye Santoo hi padhayegi.", true);
-    document.getElementById('box').innerHTML = `<h2>Wah ${n}! 🎉</h2><p>Tumse milke bahut khushi hui! Chalo padhai karte hain.</p><h3>Maths - Santoo padhayegi</h3><button class="hindi" onclick="speak('Chalo, aaj 7 ka table yaad karte hain. Saat ekam saat, saat duguni chaudah', true)">7 Ka Table Suno</button><br><button class="hindi" onclick="speak('Ka, Kha, Ga, Gha', true)">Varnmala Suno</button>`;
+  step='home';
+  document.getElementById('homeGrid').style.display='grid';
+  if(lang==='hindi'){
+    setText('नमस्ते '+childName+'! चलिए, आज हम साथ में सीखते हैं।','Hello '+childName+'! Lets learn together.');
+    speak('नमस्ते '+childName+'! चलिए, आज हम साथ में सीखते हैं।',true);
   } else {
-    speak("Wow "+n+"! Nice to meet you! Let's learn together today. For Maths, Satya will teach you.", false);
-    document.getElementById('box').innerHTML = `<h2>Wow ${n}! 🎉</h2><p>Nice to meet you! Let's learn together.</p><h3>Maths - Satya will teach</h3><button class="eng" onclick="speak('Lets learn table of 7. Seven ones are seven, seven twos are fourteen', false)">Table of 7</button><br><button class="eng" onclick="speak('A, B, C, D', false)">A B C D</button>`;
+    setText('Hello '+childName+'! Lets learn together today!','नमस्ते '+childName+'!');
+    speak('Hello '+childName+'! Lets learn together today!',false);
   }
+  setStatus('✅ नमस्ते '+childName+'!');
 }
-window.onload = function(){
-  speak("Hello! Which language would you like to choose? Namaste! Aap kaunsi language choose karna chahenge?", true);
+function learn(topic){
+  if(lang==='hindi'){
+    if(topic==='पहाड़ा') speak('चलो पहाड़ा सीखते हैं। सात एकम सात, सात दूनी चौदह, सात तिया इक्कीस।',true);
+    if(topic==='वर्णमाला') speak('चलो वर्णमाला सीखते हैं। अ, आ, इ, ई, उ, ऊ।',true);
+    if(topic==='कहानी') speak('एक बार की बात है, एक छोटा सा हाथी था।',true);
+    if(topic==='कविता') speak('चंदा मामा दूर के, पुए पकाएं बूर के।',true);
+  } else {
+    speak('Great! Let us learn '+topic+'.',false);
+  }
 }
 </script>
 </body>
