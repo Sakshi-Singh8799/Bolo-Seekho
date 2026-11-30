@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolo Seekho</title>
+<style>
+body{font-family:Arial;text-align:center;background:#FFF8E1;padding:20px}
+h1{color:#FF6B00;font-size:32px}
+button{padding:15px 25px;margin:10px;font-size:20px;border:none;border-radius:15px;cursor:pointer}
+.hindi{background:#FF9800;color:white}
+.eng{background:#2196F3;color:white}
+.card{background:white;padding:20px;border-radius:20px;max-width:500px;margin:auto;box-shadow:0 4px 10px #ccc}
+input{padding:12px;font-size:18px;border-radius:10px;border:1px solid #ccc;width:80%}
+</style>
+</head>
+<body>
+<h1>🎤 Bolo Seekho</h1>
+<div class="card" id="box">
+<h2>Hello! Which language would you like to choose?</h2>
+<h2>Namaste! Aap kaunsi language choose karna chahenge?</h2>
+<button class="hindi" onclick="choose('Hindi')">Hindi - Santoo</button>
+<button class="eng" onclick="choose('English')">English - Satya</button>
+</div>
+
+<script>
+let lang="";
+function speak(text, isFemale){
+  let u = new SpeechSynthesisUtterance(text);
+  u.lang = lang==='Hindi' ? 'hi-IN' : 'en-IN';
+  u.pitch = isFemale ? 1.4 : 0.7;
+  u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+function choose(l){
+  lang=l;
+  if(l==='Hindi'){
+    speak("Namaste dost! Mera naam Santoo hai. Tumhara naam kya hai?", true);
+    document.getElementById('box').innerHTML = `<h2>Namaste! Mera naam Santoo hai.</h2><p>Tumhara naam kya hai?</p><input id="name" placeholder="Apna naam likho"><br><br><button class="hindi" onclick="greet()">Aage Badho</button>`;
+  } else {
+    speak("Hello friend! My name is Satya. What is your name?", false);
+    document.getElementById('box').innerHTML = `<h2>Hello! My name is Satya.</h2><p>What is your name?</p><input id="name" placeholder="Write your name"><br><br><button class="eng" onclick="greet()">Next</button>`;
+  }
+}
+function greet(){
+  let n = document.getElementById('name').value || "Dost";
+  if(lang==='Hindi'){
+    speak("Wah "+n+"! Tumse milke bahut khushi hui! Chalo aaj milke padhai karte hain. Maths ke liye Santoo hi padhayegi.", true);
+    document.getElementById('box').innerHTML = `<h2>Wah ${n}! 🎉</h2><p>Tumse milke bahut khushi hui! Chalo padhai karte hain.</p><h3>Maths - Santoo padhayegi</h3><button class="hindi" onclick="speak('Chalo, aaj 7 ka table yaad karte hain. Saat ekam saat, saat duguni chaudah', true)">7 Ka Table Suno</button><br><button class="hindi" onclick="speak('Ka, Kha, Ga, Gha', true)">Varnmala Suno</button>`;
+  } else {
+    speak("Wow "+n+"! Nice to meet you! Let's learn together today. For Maths, Satya will teach you.", false);
+    document.getElementById('box').innerHTML = `<h2>Wow ${n}! 🎉</h2><p>Nice to meet you! Let's learn together.</p><h3>Maths - Satya will teach</h3><button class="eng" onclick="speak('Lets learn table of 7. Seven ones are seven, seven twos are fourteen', false)">Table of 7</button><br><button class="eng" onclick="speak('A, B, C, D', false)">A B C D</button>`;
+  }
+}
+window.onload = function(){
+  speak("Hello! Which language would you like to choose? Namaste! Aap kaunsi language choose karna chahenge?", true);
+}
+</script>
+</body>
+</html>
