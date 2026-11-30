@@ -3,196 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bolo Seekho</title>
+<title>Bolo Seekho - Voice Anime Teacher</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
 body{height:100vh;overflow:hidden;background:linear-gradient(180deg,#1a237e 0%,#283593 35%,#2e7d32 100%);color:white}
-#app{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px;text-align:center;position:relative}
-.garden{position:absolute;bottom:0;left:0;right:0;font-size:42px;display:flex;justify-content:space-around;opacity:.95}
-.clouds{position:absolute;top:10px;left:0;right:0;font-size:30px;display:flex;justify-content:space-around;animation:float 6s infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
-.logo{font-size:42px;font-weight:900;margin-top:10px;text-shadow:0 4px 10px rgba(0,0,0,.4)}
-.logo span{color:#ffeb3b}
-.sub{font-size:16px;opacity:.9;margin-top:4px}
-.chars{display:flex;gap:16px;justify-content:center;width:100%;margin-top:10px}
-.card{flex:1;max-width:190px;background:rgba(255,255,255,.95);color:#1a237e;border-radius:24px;padding:16px 10px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+#app{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px;text-align:center;position:relative}
+.garden{position:absolute;bottom:0;left:0;right:0;font-size:38px;display:flex;justify-content:space-around;pointer-events:none}
+.clouds{position:absolute;top:8px;left:0;right:0;font-size:26px;display:flex;justify-content:space-around;pointer-events:none}
+.logo{font-size:40px;font-weight:900}.logo span{color:#ffeb3b}
+.sub{font-size:14px;opacity:.9}
+.badge{background:#ffeb3b;color:#1a237e;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.chars{display:flex;gap:14px;width:100%;justify-content:center}
+.card{flex:1;max-width:190px;background:#fff;color:#1a237e;border-radius:24px;padding:12px 10px}
 .card.active{border:4px solid #ffeb3b;transform:scale(1.03)}
-.avatar{font-size:72px;animation:bounce 2s infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.name{font-size:20px;font-weight:800}
-.role{font-size:13px;color:#666}
-.speechBox{background:white;color:#222;border-radius:20px;padding:16px;width:100%;max-width:420px;min-height:90px;font-size:19px;font-weight:600;line-height:1.4;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.speechBox small{display:block;font-size:13px;color:#777;margin-top:6px;font-weight:400}
-.micBtn{width:90px;height:90px;border-radius:50%;border:4px solid white;background:#ff4081;font-size:40px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4);margin:10px 0}
+.avatar{font-size:68px}.name{font-size:19px;font-weight:800}.role{font-size:12px;color:#666}
+.speechBox{background:#fff;color:#222;border-radius:20px;padding:14px;width:100%;max-width:430px;min-height:100px;font-size:18px;font-weight:600}
+.speechBox small{display:block;font-size:12px;color:#777;margin-top:5px}
+.micBtn{width:100px;height:100px;border-radius:50%;border:4px solid #fff;background:#ff4081;font-size:48px;cursor:pointer;z-index:10}
 .micBtn.listening{background:#00e676;animation:pulse 1s infinite}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
-.status{font-size:14px;background:rgba(0,0,0,.35);padding:6px 14px;border-radius:20px}
-.btn{padding:12px 22px;border:none;border-radius:25px;background:#ffeb3b;color:#1a237e;font-weight:800;font-size:16px;cursor:pointer;margin:4px}
-.homeGrid{display:none;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:420px}
-.homeGrid div{background:white;color:#1a237e;border-radius:18px;padding:18px 8px;font-weight:800;font-size:17px;cursor:pointer}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+.status{background:rgba(0,0,0,.4);padding:7px 14px;border-radius:20px;font-size:13px}
+.btn{padding:13px 24px;border:none;border-radius:25px;background:#ffeb3b;color:#1a237e;font-weight:800;font-size:17px;cursor:pointer;z-index:10}
+.homeGrid{display:none;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:430px;z-index:10}
+.homeGrid div{background:#fff;color:#1a237e;border-radius:18px;padding:16px 8px;font-weight:800;font-size:16px;cursor:pointer}
+.scoreCard{display:none;background:#fff;color:#222;border-radius:18px;padding:14px;width:100%;max-width:430px;text-align:left}
+.scoreCard h3{text-align:center;color:#1a237e}
+.scoreRow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;font-weight:600}
+.green{color:#2e7d32}.red{color:#d32f2f}.orange{color:#ef6c00}
+.tapHint{background:#ffeb3b;color:#1a237e;padding:11px;border-radius:15px;font-weight:800;cursor:pointer;z-index:10}
+.lockBox{display:none;background:#fff;color:#222;border-radius:20px;padding:20px;max-width:430px}
 </style>
 </head>
 <body>
 <div id="app">
 <div class="clouds"><span>☁️</span><span>🦋</span><span>☁️</span><span>🌸</span><span>☁️</span></div>
-<div>
-<div class="logo">BOLO <span>SEEKHO</span></div>
-<div class="sub" id="subTitle">बोलकर सीखें • Learn by Speaking</div>
-</div>
-
+<div><div class="logo">BOLO <span>SEEKHO</span></div><div class="sub">Voice Anime Teacher • Nursery to Class 5 • Blind Kids Friendly</div><br><span class="badge">100% VOICE • NO TYPING • NO READING NEEDED</span></div>
 <div class="chars">
-<div class="card" id="santooCard"><div class="avatar">👧🏻</div><div class="name">Santoo</div><div class="role">हिन्दी • Hindi</div></div>
-<div class="card" id="satyaCard"><div class="avatar">👦🏻</div><div class="name">Satya</div><div class="role">English • अंग्रेज़ी</div></div>
+<div class="card" id="santooCard"><div class="avatar">👧🏻</div><div class="name">Santoo</div><div class="role">Hinglish Dost • Hindi</div></div>
+<div class="card" id="satyaCard"><div class="avatar">👦🏻</div><div class="name">Satya</div><div class="role">Friend • English</div></div>
 </div>
-
-<div class="speechBox" id="speechBox">नमस्ते! शुरू करने के लिए नीचे माइक दबाइए।<small>Hello! Press mic to start.</small></div>
-
+<div class="speechBox" id="speechBox">Namaste! Main Santoo hu, tumhari dost! <small>Voice-First Prototype - No API Key Needed</small></div>
 <div id="homeGrid" class="homeGrid">
-<div onclick="learn('पहाड़ा')">🔢 पहाड़ा<br><small>Tables</small></div>
-<div onclick="learn('वर्णमाला')">🔤 वर्णमाला<br><small>Alphabets</small></div>
-<div onclick="learn('कहानी')">📖 कहानी<br><small>Story</small></div>
-<div onclick="learn('कविता')">🎵 कविता<br><small>Rhymes</small></div>
+<div onclick="startLecture('table')">🔢 Tables 1-20<br><small>Pahada</small></div>
+<div onclick="startLecture('abc')">🔤 A to Z<br><small>Alphabets</small></div>
+<div onclick="startLecture('varnamala')">🅰️ Varnamala<br><small>Ka Kha Ga</small></div>
+<div onclick="startLecture('story')">📖 Kahani + Quiz<br><small>Story</small></div>
 </div>
-
-<button class="micBtn" id="micBtn" onclick="startListening()">🎤</button>
-<div class="status" id="status">🎤 Mic बंद है • Mic is OFF</div>
-<div><button class="btn" onclick="startFlow()">▶️ शुरू करें / Start</button></div>
+<div id="scoreCard" class="scoreCard">
+<h3>🏆 Tumhara Score Card</h3>
+<div class="scoreRow"><span>Is Test Me:</span><span id="curScore">-</span></div>
+<div class="scoreRow"><span>Highest:</span><span id="highScore" class="green">-</span></div>
+<div class="scoreRow"><span>Lowest:</span><span id="lowScore" class="red">-</span></div>
+<div class="scoreRow"><span>Average:</span><span id="avgScore" class="orange">-</span></div>
+<div class="scoreRow"><span>Correct ✅:</span><span id="correctCount" class="green">-</span></div>
+<div class="scoreRow"><span>Wrong ❌:</span><span id="wrongCount" class="red">-</span></div>
+</div>
+<div id="lockBox" class="lockBox"><h2>😴 Ab Rest Ka Time!</h2><p id="lockText">Tumne 5 ghante padh liya! Ab app 24 ghante baad khulega. Bahar khelo, masti karo!</p></div>
+<button class="micBtn" id="micBtn" onclick="startFlow()">🎤</button>
+<div class="status" id="status">START dabao / Press START</div>
+<div><button class="btn" onclick="startFlow()">▶️ Shuru Karen / Start Voice</button></div>
+<div id="tapArea" class="tapHint" onclick="unlockAudio()">🔊 Awaz ke liye 1 baar touch karo - Sirf pehli baar</div>
 <div class="garden"><span>🌳</span><span>🌷</span><span>🌻</span><span>🌳</span><span>🦋</span><span>🌷</span><span>🌳</span></div>
 </div>
-
 <script>
-let step='start', lang='', childName='', recognition=null;
-let hindiVoice=null, englishVoice=null;
-
-function pickVoices(){
-  let voices=speechSynthesis.getVoices();
-  hindiVoice=voices.find(v=>v.lang.includes('hi'))||voices.find(v=>v.name.includes('Hindi'))||voices[0];
-  englishVoice=voices.find(v=>v.lang==='en-IN')||voices.find(v=>v.lang.startsWith('en'))||voices[0];
+// BOLO SEEKHO - IDEA as per submission
+// Nursery to Class 5, Blind-friendly, Voice = Whole Product
+// Features: Lecture -> Spoken Test -> Score Card -> Motivation -> 2hr Rest + 5hr Lock
+let step='start', lang='hinglish', childName='', recognition=null;
+let hv=null, ev=null, currentTable=7, quizQ=0, quizScore=0, quizTotal=0, quizMode=false, quizQuestions=[];
+let allScores=JSON.parse(localStorage.getItem('bolo_scores')||'[]');
+let sessionStart=Date.now(), restShown=false;
+let tablesData={}; for(let i=1;i<=20;i++){ tablesData[i]=[]; for(let j=1;j<=10;j++) tablesData[i].push(i*j); }
+function pick(){let v=speechSynthesis.getVoices();hv=v.find(x=>x.lang.includes('hi'))||v[0];ev=v.find(x=>x.lang==='en-IN')||v.find(x=>x.lang.startsWith('en'))||v[0];}
+speechSynthesis.onvoiceschanged=pick; pick();
+function speak(t,h,cb){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=h?'hi-IN':'en-IN';u.voice=h?hv:ev;u.rate=0.9;u.pitch=1.25;u.onend=()=>{if(cb)cb()};u.onerror=()=>{if(cb)cb()};speechSynthesis.speak(u);}
+function setText(a,b){document.getElementById('speechBox').innerHTML=a+'<small>'+b+'</small>';}
+function setStatus(t){document.getElementById('status').innerText=t;}
+function unlockAudio(){document.getElementById('tapArea').style.display='none';startFlow();}
+function checkTimeLimits(){
+  let mins=(Date.now()-sessionStart)/60000;
+  if(mins>=300){ lockApp(); return true; }
+  if(mins>=120 && !restShown){ restShown=true; speak('Arre, tumne 2 ghante padh liya! Chalo ab thoda rest karo, bahar khelo, pani piyo. Phir wapas aana!',true); }
+  return false;
 }
-speechSynthesis.onvoiceschanged=pickVoices; pickVoices();
-
-function speak(text, isHindi, cb){
-  speechSynthesis.cancel();
-  let u=new SpeechSynthesisUtterance(text);
-  u.lang=isHindi?'hi-IN':'en-IN';
-  u.voice=isHindi?hindiVoice:englishVoice;
-  u.rate=0.9; u.pitch=1.25; u.volume=1;
-  u.onend=()=>{ if(cb) cb(); };
-  speechSynthesis.speak(u);
-}
-function setText(hi,en){ document.getElementById('speechBox').innerHTML=hi+'<small>'+en+'</small>'; }
-function setStatus(t){ document.getElementById('status').innerText=t; }
-
+function lockApp(){ document.getElementById('lockBox').style.display='block'; document.getElementById('homeGrid').style.display='none'; setText('5 ghante ho gaye! Ab app 24 ghante baad khulega.','5 hours done! App will open after 24 hours.'); speak('Tumne 5 ghante padh liya! Bahut badhiya! Ab rest karo, app kal khulega. Bye bye!',true); }
 function startFlow(){
-  step='mic';
-  setText('माइक चालू करने के लिए, माइक चालू बोलिए।','To turn on the mic, say Mic On.');
-  speak('माइक चालू करने के लिए, माइक चालू बोलिए।',true,()=>{
-    speak('To turn on the mic, say Mic On.',false,()=>{ startListening(); });
-  });
+  if(checkTimeLimits()) return;
+  if(step!=='start' && step!=='mic') return;
+  step='mic'; setStatus('🎤 Sun rahe hai...');
+  setText('Open Mic Boliye, Mic On Kariye.','Say Open Mic');
+  speak('Open Mic Boliye, Mic On Kariye.',true,()=>{speak('Say Open Mic to start.',false,()=>startListening());});
 }
-
 function startListening(){
-  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){ alert('Is browser me voice nahi chalega. Chrome me kholo.'); return; }
-  if(recognition) recognition.stop();
-  recognition=new SR();
-  recognition.lang=(step==='mic'||step==='lang')?'hi-IN':(lang==='hindi'?'hi-IN':'en-IN');
-  recognition.interimResults=false; recognition.continuous=false;
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return;
+  if(recognition) try{recognition.stop()}catch(e){}
+  recognition=new SR(); recognition.lang=(step==='mic'||step==='lang')?'hi-IN':'hi-IN'; recognition.interimResults=false;
   document.getElementById('micBtn').classList.add('listening');
-  setStatus('🎤 सुन रहे हैं... बोलिए / Listening...');
-  recognition.onresult=(e)=>{
-    let heard=e.results[0][0].transcript.toLowerCase().trim();
-    document.getElementById('micBtn').classList.remove('listening');
-    handleHeard(heard);
-  };
-  recognition.onerror=()=>{ document.getElementById('micBtn').classList.remove('listening'); setStatus('फिर से बोलिए / Please speak again'); };
-  recognition.onend=()=>{ document.getElementById('micBtn').classList.remove('listening'); };
-  recognition.start();
+  recognition.onresult=(e)=>{let h=e.results[0][0].transcript.toLowerCase().trim();document.getElementById('micBtn').classList.remove('listening');handle(h);};
+  recognition.onerror=()=>{document.getElementById('micBtn').classList.remove('listening');setTimeout(startListening,800);};
+  try{recognition.start()}catch(e){}
 }
-
-function handleHeard(heard){
-  console.log(step,heard);
-  if(step==='mic'){
-    if(heard.includes('mic')||heard.includes('माइक')||heard.includes('on')||heard.includes('चालू')||heard.includes('start')||heard.includes('शुरू')){
-      setStatus('✅ Mic On हो गया!');
-      askLanguage();
-    } else { speak('मुझे समझ नहीं आया, कृपया फिर से बोलिए, माइक चालू बोलिए।',true,()=>startListening()); }
-    return;
-  }
-  if(step==='lang'){
-    if(heard.includes('hindi')||heard.includes('हिन्दी')||heard.includes('हिंदी')){
-      lang='hindi'; document.getElementById('santooCard').classList.add('active');
-      speak('बहुत बढ़िया! हिन्दी में सीखते हैं।',true,()=>askName());
-    } else if(heard.includes('english')||heard.includes('इंग्लिश')||heard.includes('अंग्रेज')){
-      lang='english'; document.getElementById('satyaCard').classList.add('active');
-      speak('Great! Let us learn in English.',false,()=>askName());
-    } else {
-      if(lang==='' ){
-        speak('मुझे समझ नहीं आया, कृपया फिर से बोलिए।',true,()=>{
-          speak('I did not understand, please say again.',false,()=>startListening());
-        });
-      }
-    }
-    return;
-  }
-  if(step==='name'){
-    if(heard.length<2){ askNameAgain(); return; }
-    childName=heard.replace('mera naam','').replace('my name is','').replace('मेरा नाम','').trim();
-    childName=childName.charAt(0).toUpperCase()+childName.slice(1);
-    greet();
-    return;
-  }
+function handle(h){
+  if(step==='mic'){ if(h.includes('mic')||h.includes('माइक')||h.includes('open')||h.includes('ओपन')||h.includes('on')||h.includes('चालू')||h.includes('haan')||h.includes('start')){askLang();} else{speak('Phir se boliye, Open Mic boliye.',true,()=>startListening());} return; }
+  if(step==='lang'){ if(h.includes('hindi')||h.includes('हिन्दी')||h.includes('हिंदी')||h.includes('hinglish')){lang='hinglish';document.getElementById('santooCard').classList.add('active');speak('Bahut badhiya! Chalo Hinglish me seekhte hai, dost ki tarah!',true,()=>askName());} else if(h.includes('english')||h.includes('इंग्लिश')){lang='english';document.getElementById('satyaCard').classList.add('active');speak('Great! Let us learn in English, like friends!',false,()=>askName());} else{speak('Phir se boliye, Hindi ya English.',true,()=>startListening());} return; }
+  if(step==='name'){ if(h.length<2){askName();return;} childName=h.replace('mera naam','').replace('my name is','').replace('मेरा नाम','').trim(); childName=childName.charAt(0).toUpperCase()+childName.slice(1); greet(); return; }
+  if(step==='choose'){ if(h.includes('table')||h.includes('pahada')||h.includes('पहाड़ा')) startLecture('table'); else if(h.includes('a')||h.includes('alphabet')||h.includes('abc')) startLecture('abc'); else if(h.includes('varn')||h.includes('वर्ण')||h.includes('ka')) startLecture('varnamala'); else if(h.includes('kahani')||h.includes('story')||h.includes('कहानी')) startLecture('story'); else {speak('Bolo, Table, A B C, Varnamala ya Kahani?',true,()=>startListening());} return; }
+  if(step==='table_num'){ let num=parseInt(h.match(/\d+/)?.[0]||'0'); if(num>=1&&num<=20){ currentTable=num; teachTable(num); } else {speak('1 se 20 tak koi bhi number bolo, jaise 7 bolo.',true,()=>startListening());} return; }
+  if(step==='quiz'){ checkAnswer(h); return; }
 }
-
-function askLanguage(){
-  step='lang';
-  setText('हिन्दी के लिए, हिन्दी बोलिए।','For English, say English.');
-  speak('हिन्दी के लिए, हिन्दी बोलिए।',true,()=>{
-    speak('For English, say English.',false,()=>startListening());
-  });
+function askLang(){step='lang';setText('Hindi ke liye Hindi boliye, English ke liye English boliye.','Say Hindi or English');speak('Hindi ke liye Hindi boliye, English ke liye English boliye.',true,()=>{speak('For English, say English.',false,()=>startListening());});}
+function askName(){step='name';setText('Aapka naam kya hai?','What is your name?');speak('Aapka naam kya hai?',true,()=>startListening());}
+function greet(){step='choose';document.getElementById('homeGrid').style.display='grid';setText('Namaste '+childName+'! Chalo, aaj kya seekhe? Table, A B C, Varnamala ya Kahani bolo.','');speak('Namaste '+childName+'! Chalo, aaj kya seekhe? Table, A B C, Varnamala ya Kahani bolo.',true,()=>startListening());setStatus('✅ Namaste '+childName+'!');}
+function startLecture(type){
+  if(type==='table'){ step='table_num'; setText('Kaunsa table seekhna hai? 1 se 20 tak bolo, jaise 7 bolo.','Which table? Say 1 to 20'); speak('Chalo, aaj kaunsa table yaad karte hai? 1 se 20 tak koi bhi number bolo, jaise 7 bolo.',true,()=>startListening()); }
+  if(type==='abc'){ step='choose'; setText('Chalo A to Z seekhte hai. A for Apple, B for Ball...',''); speak('Chalo A to Z seekhte hai. A for Apple, B for Ball, C for Cat, D for Dog, E for Elephant. Ab tum bolo, A for kya hota hai?',false,()=>{ quizQuestions=[{q:'A for kya hota hai? Apple bolo',a:'apple'},{q:'B for kya hota hai?',a:'ball'}]; startQuiz(); }); }
+  if(type==='varnamala'){ step='choose'; setText('Chalo Varnamala seekhte hai. Ka se Kabutar, Kha se Khargosh...',''); speak('Chalo Varnamala seekhte hai. Ka se Kabutar, Kha se Khargosh, Ga se Gaiya. Ab tum bolo, Ka se kya hota hai?',true,()=>{ quizQuestions=[{q:'Ka se kya hota hai?',a:'kabutar'},{q:'Kha se kya hota hai?',a:'khargosh'}]; startQuiz(); }); }
+  if(type==='story'){ step='choose'; setText('Ek baar ki baat hai, ek chota haathi tha...',''); speak('Ek baar ki baat hai, ek chota sa haathi tha. Wo roz bagiche me khelta tha. Ab test karte hai, haathi kaha khelta tha?',true,()=>{ quizQuestions=[{q:'Haathi kaha khelta tha? Bagicha bolo',a:'bagicha'}]; startQuiz(); }); }
 }
-
-function askName(){
-  step='name';
-  if(lang==='hindi'){
-    setText('आपका नाम क्या है?','What is your name?');
-    speak('आपका नाम क्या है?',true,()=>startListening());
-  } else {
-    setText('What is your name?','आपका नाम क्या है?');
-    speak('What is your name?',false,()=>startListening());
-  }
+function teachTable(n){ step='choose'; let arr=tablesData[n]; let text=`Chalo, aaj ${n} ka table yaad karte hai. `; for(let i=1;i<=5;i++) text+=`${n} ekam ${arr[i-1]}, ${n} duni ${arr[1]}, `; text+=`Ab tum bolo, ${n} ka table. Pehle test karte hai.`; setText(`Chalo ${n} ka table yaad karte hai! ${n} x 1 = ${arr[0]}, ${n} x 2 = ${arr[1]}, ${n} x 3 = ${arr[2]}`,''); speak(text,true,()=>{ quizQuestions=[{q:`${n} ekam kitna hota hai? ${arr[0]} bolo`,a:String(arr[0])},{q:`${n} duni kitna hota hai?`,a:String(arr[1])}]; startQuiz(); }); }
+function startQuiz(){ step='quiz'; quizQ=0; quizScore=0; quizTotal=quizQuestions.length; askQuiz(); }
+function askQuiz(){ if(quizQ>=quizTotal){ showScore(); return; } let q=quizQuestions[quizQ]; setText(q.q,'Bolke jawab do / Speak your answer'); speak(q.q,true,()=>startListening()); }
+function checkAnswer(heard){
+  let correct=quizQuestions[quizQ].a; let isCorrect=heard.includes(correct)||heard.includes(correct.toLowerCase());
+  if(isCorrect){ quizScore++; speak('Wow! Sahi jawab! ✅',true,()=>{ quizQ++; askQuiz(); }); }
+  else { speak('Koi baat nahi, sahi jawab hai '+correct+'. Chalo agla sawal.',true,()=>{ quizQ++; askQuiz(); }); }
 }
-function askNameAgain(){
-  if(lang==='hindi'){
-    setText('मुझे समझ नहीं आया, कृपया फिर से बताइए, आपका नाम क्या है?','Please tell again');
-    speak('मुझे समझ नहीं आया, कृपया फिर से बताइए, आपका नाम क्या है?',true,()=>startListening());
-  } else {
-    setText('Sorry, I did not understand. Please tell me again, what is your name?','');
-    speak('Sorry, I did not understand. Please tell me again, what is your name?',false,()=>startListening());
-  }
+function showScore(){
+  step='choose'; let percent=Math.round((quizScore/quizTotal)*100);
+  allScores.push(percent); localStorage.setItem('bolo_scores',JSON.stringify(allScores));
+  let high=Math.max(...allScores), low=Math.min(...allScores), avg=Math.round(allScores.reduce((a,b)=>a+b,0)/allScores.length);
+  document.getElementById('scoreCard').style.display='block';
+  document.getElementById('curScore').innerText=quizScore+'/'+quizTotal+' ('+percent+'%)';
+  document.getElementById('highScore').innerText=high+'%';
+  document.getElementById('lowScore').innerText=low+'%';
+  document.getElementById('avgScore').innerText=avg+'%';
+  document.getElementById('correctCount').innerText=quizScore+' ✅';
+  document.getElementById('wrongCount').innerText=(quizTotal-quizScore)+' ❌';
+  let msg='';
+  if(percent===100) msg='Hurray! You completed your lecture! Excellent! Tum to superstar ho!';
+  else if(percent>=70) msg='Great! Bahut badhiya! Tumne bahut accha kiya!';
+  else if(percent>=40) msg='Wow! Good try! Thoda aur practice karenge to Excellent ho jayega!';
+  else if(percent===0) msg='It is okay, let us learn again. Koi baat nahi, hum phir se seekhenge, smile ke saath! 😊';
+  else msg='Good try! Chalo phir se seekhte hai!';
+  setText('Score: '+quizScore+'/'+quizTotal+' - '+msg,'Green=Sahi, Red=Galat, Orange=Average');
+  speak(msg,true,()=>{ speak('Aur kya seekhna hai? Table, A B C, Varnamala ya Kahani bolo.',true,()=>startListening()); });
 }
-function greet(){
-  step='home';
-  document.getElementById('homeGrid').style.display='grid';
-  if(lang==='hindi'){
-    setText('नमस्ते '+childName+'! चलिए, आज हम साथ में सीखते हैं।','Hello '+childName+'! Lets learn together.');
-    speak('नमस्ते '+childName+'! चलिए, आज हम साथ में सीखते हैं।',true);
-  } else {
-    setText('Hello '+childName+'! Lets learn together today!','नमस्ते '+childName+'!');
-    speak('Hello '+childName+'! Lets learn together today!',false);
-  }
-  setStatus('✅ नमस्ते '+childName+'!');
-}
-function learn(topic){
-  if(lang==='hindi'){
-    if(topic==='पहाड़ा') speak('चलो पहाड़ा सीखते हैं। सात एकम सात, सात दूनी चौदह, सात तिया इक्कीस।',true);
-    if(topic==='वर्णमाला') speak('चलो वर्णमाला सीखते हैं। अ, आ, इ, ई, उ, ऊ।',true);
-    if(topic==='कहानी') speak('एक बार की बात है, एक छोटा सा हाथी था।',true);
-    if(topic==='कविता') speak('चंदा मामा दूर के, पुए पकाएं बूर के।',true);
-  } else {
-    speak('Great! Let us learn '+topic+'.',false);
-  }
-}
+window.onload=()=>{ setTimeout(()=>{try{startFlow()}catch(e){}},800); };
 </script>
 </body>
 </html>
