@@ -3,117 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bolo Seekho - Dark Beautiful Final</title>
+<title>Bolo Seekho - Voice Only Beautiful</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#0f0a2e;min-height:100vh;color:#fff;padding-bottom:20px;overflow-x:hidden}
-.top{display:flex;justify-content:space-between;align-items:center;padding:16px}
-.profile{display:flex;gap:10px;align-items:center}
-.profile img{width:48px;height:48px;border-radius:50%;border:3px solid #ff5da2}
-.profile b{font-size:17px}.profile small{color:#b8b0ff}
-.star{background:#ffca28;color:#000;padding:6px 12px;border-radius:20px;font-weight:900}
-.title{padding:4px 16px 12px;font-size:34px;font-weight:900;line-height:1.1}
-.title span{background:linear-gradient(90deg,#ff5da2,#ffb300);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.banner{margin:10px 16px;padding:18px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.banner b{font-size:19px}.banner p{font-size:13px;opacity:.9;margin-top:3px}
-.b1{background:linear-gradient(90deg,#ff5da2,#ff8a5c)}
-.b2{background:linear-gradient(90deg,#8b5cf6,#6366f1)}
-.b3{background:linear-gradient(90deg,#00c9a7,#00b4a0)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
-.card{border-radius:22px;padding:16px 8px;text-align:center;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.card img{width:100%;height:88px;object-fit:cover;border-radius:14px}
-.card h3{font-size:18px;margin-top:8px}.card p{font-size:11px;opacity:.85}
-.c1{background:#ff2e7a}.c2{background:#7c3aed}.c3{background:#f59e0b}.c4{background:#059669}.c5{background:#0891b2}.c6{background:#db2777}
-.page{display:none;padding:0 16px}.page.active{display:block}
-.backBar{background:#ffca28;color:#000;border-radius:30px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:900;margin:12px 0}
-.backBar button{border:none;background:#fff;padding:8px 14px;border-radius:20px;font-weight:900;cursor:pointer}
-.tabs{display:flex;gap:8px;margin:12px 0}
-.tabs button{flex:1;padding:12px;border:none;border-radius:20px;font-weight:900;font-size:16px;cursor:pointer}
-.tabs .active{background:#ff5da2;color:#fff}.tabs .inactive{background:#2a2350;color:#fff}
-.lectureCard{background:#1e1850;border-radius:22px;overflow:hidden;margin:12px 0;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer}
-.lectureCard img{width:100%;height:170px;object-fit:cover}
-.lectureCard .info{padding:14px;text-align:left}
-.lectureCard .info h3{font-size:19px}.lectureCard .info p{font-size:13px;color:#c4b5fd;margin-top:4px}
-.lectureCard .tag{display:inline-block;background:#ffca28;color:#000;font-size:11px;font-weight:900;padding:4px 10px;border-radius:12px;margin-bottom:6px}
-.flipWrap{perspective:1200px;margin:14px auto;max-width:380px;height:440px}
-.flip{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
-.flip.flipped{transform:rotateY(180deg)}
-.face{position:absolute;width:100%;height:100%;backface-visibility:hidden;background:#fff;color:#111;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.face.back{transform:rotateY(180deg)}
-.bigLetter{font-size:150px;color:#ff2e7a;font-weight:900;line-height:1}
-.pron{color:#059669;font-size:22px;font-weight:800}
-.wordImg{width:100%;height:300px;object-fit:cover}
-.wordBar{width:100%;padding:14px;text-align:center;font-size:36px;font-weight:900}
-.butterfly{position:absolute;top:70px;right:22px;font-size:44px;z-index:5;animation:fly 2s infinite}
-@keyframes fly{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
-.controls{display:flex;gap:10px;justify-content:center;margin:14px 0}
-.controls button{padding:14px 18px;border:none;border-radius:30px;font-weight:900;cursor:pointer;font-size:16px}
-.prev,.next{background:#fff;color:#111}.speakBtn{background:#ff9f1c;color:#fff;width:66px;height:66px;border-radius:50%;font-size:28px}
-.micBtn{width:82px;height:82px;border-radius:50%;border:4px solid #fff;background:#ff2e7a;font-size:38px;cursor:pointer;display:block;margin:14px auto;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+body{background:#0f0a2e;min-height:100vh;color:#fff;overflow:hidden}
+.page{display:none;height:100vh;flex-direction:column;align-items:center;justify-content:space-between;padding:16px;text-align:center;position:relative}
+.page.active{display:flex}
+.logo{font-size:38px;font-weight:900}.logo span{background:linear-gradient(90deg,#ff5da2,#ffb300);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:13px;color:#c4b5fd}
+.badge{background:#ffca28;color:#000;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:900}
+.teachers{display:flex;gap:12px;width:100%;justify-content:center}
+.tCard{flex:1;max-width:180px;background:#fff;color:#111;border-radius:24px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.tCard.active{border:4px solid #ffca28;transform:scale(1.03)}
+.avatar{font-size:64px}.tName{font-size:19px;font-weight:900}.tRole{font-size:12px;color:#666}
+.speechBox{background:#fff;color:#111;border-radius:20px;padding:15px;width:100%;max-width:440px;min-height:96px;font-size:19px;font-weight:700}
+.speechBox small{display:block;font-size:12px;color:#777;margin-top:4px}
+.heardBox{background:#000;color:#ffeb3b;padding:8px 12px;border-radius:12px;font-size:13px;min-height:22px;width:100%;max-width:440px}
+.micBtn{width:96px;height:96px;border-radius:50%;border:4px solid #fff;background:#ff2e7a;font-size:46px;cursor:pointer;z-index:10;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .micBtn.listening{background:#00e676;animation:pulse 1s infinite}
 .micBtn.speaking{background:#ff9f1c}
 @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
-.speechBox{background:#fff;color:#111;border-radius:16px;padding:13px;margin:12px 0;font-weight:700;text-align:center}
-.heard{background:#000;color:#ffeb3b;padding:9px;border-radius:10px;text-align:center;font-size:13px}
-.hint{font-size:12px;color:#a5a0d8;text-align:center}
-.scoreCard{background:#fff;color:#111;border-radius:18px;padding:14px;margin:12px 0}
-.scoreRow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;font-weight:700}
+.status{background:rgba(255,255,255,.15);padding:7px 14px;border-radius:20px;font-size:13px}
+.startBtn{padding:13px 24px;border:none;border-radius:25px;background:#ffca28;color:#000;font-weight:900;font-size:17px;cursor:pointer}
+.tapHint{background:#ffca28;color:#000;padding:10px;border-radius:14px;font-weight:900;cursor:pointer;font-size:14px}
+.subBox{width:100%;max-width:440px;border-radius:22px;padding:16px;text-align:left;color:#fff;margin:5px 0;box-shadow:0 6px 18px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center}
+.subBox img{width:72px;height:72px;object-fit:cover;border-radius:14px}
+.subBox h2{font-size:21px}.subBox p{font-size:13px;opacity:.9}
+.mBox{background:linear-gradient(90deg,#1e3a8a,#1e40af);border:2px solid #60a5fa}
+.hBox{background:linear-gradient(90deg,#be185d,#ec4899);border:2px solid #fbcfe8}
+.eBox{background:linear-gradient(90deg,#78350f,#92400e);border:2px solid #fde68a}
+.lecList{width:100%;max-width:440px;overflow-y:auto;max-height:320px}
+.lecCard{background:#fff;color:#111;border-radius:18px;overflow:hidden;margin:7px 0;display:flex;align-items:center;text-align:left}
+.lecCard img{width:90px;height:90px;object-fit:cover}
+.lecCard div{padding:10px}.lecCard b{font-size:16px}.lecCard span{font-size:12px;color:#666}
+.lecMain{width:100%;max-width:440px;background:#fff;color:#111;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.lecMain img{width:100%;height:210px;object-fit:cover}
+.lecMain .txt{padding:14px}.lecMain .txt h2{font-size:32px;color:#ff2e7a}.lecMain .txt p{font-size:16px;font-weight:700}
+.scoreCard{background:#fff;color:#111;border-radius:18px;padding:13px;width:100%;max-width:440px;text-align:left}
+.scoreRow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eee;font-weight:700}
 .green{color:#059669}.red{color:#dc2626}
-.garden{display:flex;justify-content:space-around;font-size:30px;margin-top:10px;opacity:.9}
+.backBtn{background:rgba(255,255,255,.15);color:#fff;border:1px solid #fff;padding:7px 14px;border-radius:20px;cursor:pointer;font-size:13px}
+.butterfly{position:absolute;top:70px;right:18px;font-size:38px;animation:fly 2s infinite}
+@keyframes fly{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.garden{position:absolute;bottom:0;left:0;right:0;font-size:30px;display:flex;justify-content:space-around;opacity:.8;pointer-events:none}
 </style>
 </head>
 <body>
 
-<!-- HOME DARK BEAUTIFUL -->
-<div id="home" class="page active">
-<div class="top"><div class="profile"><img src="https://i.pravatar.cc/100?img=47"><div><b>Good Evening! 🌙</b><br><small>Bolo Seekho • Dark Beautiful</small></div></div><div class="star">⭐ <span id="starCount">0</span></div></div>
-<div class="title">Bolo Seekho<br><span>की Pathshala ✨</span></div>
-<div class="banner b1" onclick="openSubject('maths')"><div><b>🔢 आज का अभ्यास</b><p>Maths • Counting 1 to 100 • Tables</p></div><div style="font-size:28px">→</div></div>
-<div class="banner b2" onclick="openSubject('hindi')"><div><b>🅰️ वर्णमाला सीखो</b><p>अ आ इ ई • क ख ग • Flip Card</p></div><div style="font-size:28px">→</div></div>
-<div class="banner b3" onclick="openSubject('english')"><div><b>🔤 English Fun</b><p>A for Apple • Story • Rhymes</p></div><div style="font-size:28px">→</div></div>
-<div class="grid">
-<div class="card c1" onclick="openVarnamala()"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500"><h3>वर्णमाला</h3><p>Alphabet • अ आ इ</p></div>
-<div class="card c2" onclick="openSubject('english')"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=500"><h3>English</h3><p>A B C • Words</p></div>
-<div class="card c3" onclick="openSubject('maths')"><img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=500"><h3>Maths</h3><p>1 2 3 • Tables</p></div>
-<div class="card c4" onclick="openSubject('hindi')"><img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=500"><h3>शब्द खेल</h3><p>Crossword • Game</p></div>
-<div class="card c5" onclick="openSubject('hindi')"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500"><h3>हिंदी पढ़ो</h3><p>Kahani • Kavita</p></div>
-<div class="card c6" onclick="openSubject('hindi')"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500"><h3>पंचतंत्र</h3><p>Stories • Moral</p></div>
+<!-- PAGE 1 : TEACHER GREET - VOICE ONLY -->
+<div id="page1" class="page active">
+<div><div class="logo">BOLO <span>SEEKHO</span></div><div class="sub">Voice Only • No Tap • Nursery to Class 5</div><br><span class="badge">100% VOICE • SIRF BOLO</span></div>
+<div class="teachers">
+<div class="card tCard" id="santooCard"><div class="avatar">👧🏻</div><div class="tName">Santoo</div><div class="tRole">Hinglish Teacher</div></div>
+<div class="card tCard" id="satyaCard"><div class="avatar">👦🏻</div><div class="tName">Satya</div><div class="tRole">English Teacher</div></div>
 </div>
-<div class="speechBox" id="speechHome">नमस्ते! क्या सीखना है? वर्णमाला, मैथ्स या इंग्लिश बोलो।</div>
-<button class="micBtn" onclick="startVoice()">🎤</button>
-<div class="heard" id="heardHome">Tumne bola: -</div>
-<div class="hint">Google wali ladki ki awaz • Mic GREEN ho tab bolo • Edge me kholo</div>
+<div class="speechBox" id="speechBox1">नमस्ते! मैं सन्तू हूँ!<small>Tap nahi karna, bas bolna hai</small></div>
+<div class="heardBox" id="heardBox1">Tumne bola: -</div>
+<button class="micBtn" id="micBtn1" onclick="startFlow()">🎤</button>
+<div class="status" id="status1">START dabao - Bas 1 baar, phir sirf voice</div>
+<button class="startBtn" onclick="startFlow()">▶️ शुरू करें - Sirf Bolo</button>
+<div class="tapHint" onclick="unlockAudio()">🔊 Awaz ke liye 1 baar touch karo</div>
 <div class="garden"><span>🌳</span><span>🌷</span><span>🦋</span><span>🌻</span><span>🌳</span></div>
 </div>
 
-<!-- SUBJECT / LECTURE LIST -->
-<div id="subjectPage" class="page">
-<div class="backBar"><button onclick="goHome()">← Back</button><b id="subjectTitle">MATHS</b><span>ⓘ</span></div>
-<div id="lectureList"></div>
-<div class="speechBox" id="speechSubject">Lecture चुनो - Lecture 1 बोलो या tap karo।</div>
-<button class="micBtn" onclick="startVoice()">🎤</button>
-<div class="heard" id="heardSubject">Tumne bola: -</div>
+<!-- PAGE 2 : SUBJECT - VOICE SE CHUNO -->
+<div id="page2" class="page">
+<div><div class="logo">BOLO <span>SEEKHO</span></div><div class="sub" id="welcomeText">नमस्ते!</div></div>
+<div class="speechBox" id="speechBox2">क्या सीखना है? Maths, Hindi ya English बोलो।<small>Sirf bolo - Tap mat karo</small></div>
+<div class="heardBox" id="heardBox2">Tumne bola: -</div>
+<div style="width:100%;max-width:440px">
+<div class="subBox mBox"><img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=300"><div><h2>1. MATHS 🔢</h2><p>Counting 1 to 100, Tables</p><p><b>Maths बोलो</b></p></div></div>
+<div class="subBox hBox"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=300"><div><h2>2. HINDI 🅰️</h2><p>वर्णमाला, कहानी, कविता</p><p><b>Hindi बोलो</b></p></div></div>
+<div class="subBox eBox"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=300"><div><h2>3. ENGLISH 🔤</h2><p>A to Z, Words, Story</p><p><b>English बोलो</b></p></div></div>
+</div>
+<button class="micBtn" id="micBtn2">🎤</button>
+<div class="status">Maths / Hindi / English बोलो - Tap nahi</div>
+<div><button class="backBtn" onclick="goPageVoice(1)">⬅️ Wapas bolo</button></div>
 </div>
 
-<!-- LECTURE DETAIL -->
-<div id="lecturePage" class="page">
-<div class="backBar"><button onclick="goBackSubject()">← Back</button><b id="lectureTitle">Lecture 1</b><span>ⓘ</span></div>
-<div style="position:relative"><div class="butterfly">🦋</div>
-<div class="flipWrap"><div class="flip" id="flipCard" onclick="this.classList.toggle('flipped')">
-<div class="face"><div class="bigLetter" id="bigLetter">अ</div><div class="pron" id="pronText">(a)</div><div class="hint">Tap to flip! 👆</div></div>
-<div class="face back"><img id="wordImg" class="wordImg" src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600"><div class="wordBar" id="wordBar" style="background:#ffb300">अनार</div></div>
-</div></div></div>
-<div class="controls"><button class="prev" onclick="prevLecture()">< Previous</button><button class="speakBtn" onclick="speakCurrent()">🔊</button><button class="next" onclick="nextLecture()">Next ></button></div>
-<div class="speechBox" id="speechLecture">अ से अनार! बोलो - अ से अनार!</div>
-<div id="scoreCard" class="scoreCard" style="display:none"><h3>🏆 Score Card</h3><div class="scoreRow"><span>इस Test में:</span><span id="curScore">-</span></div><div class="scoreRow"><span>Highest:</span><span id="highScore" class="green">-</span></div><div class="scoreRow"><span>Lowest:</span><span id="lowScore" class="red">-</span></div><div class="scoreRow"><span>सही ✅:</span><span id="correctCount" class="green">-</span></div><div class="scoreRow"><span>गलत ❌:</span><span id="wrongCount" class="red">-</span></div></div>
-<button class="micBtn" onclick="startVoice()">🎤</button>
-<div class="heard" id="heardLecture">Tumne bola: -</div>
-<div class="hint">Test ke liye bolo - "Test do" • Jawab bolke do</div>
+<!-- PAGE 3 : CHAPTER / LECTURE LIST - VOICE -->
+<div id="page3" class="page">
+<div><div class="logo" id="subjectTitle">MATHS</div><div class="sub">Lecture बोलो - Tap nahi</div></div>
+<div class="speechBox" id="speechBox3">Lecture 1 बोलो।<small>Say Lecture 1 / Lecture 2</small></div>
+<div class="heardBox" id="heardBox3">Tumne bola: -</div>
+<div class="lecList" id="chapterList"></div>
+<button class="micBtn" id="micBtn3">🎤</button>
+<div class="status">Lecture 1 बोलो</div>
+<button class="backBtn" onclick="goPageVoice(2)">⬅️ Content pe wapas bolo</button>
+</div>
+
+<!-- PAGE 4 : LECTURE + TEST - VOICE -->
+<div id="page4" class="page">
+<div><div class="logo" id="lectureTitle">Lecture 1</div><div class="sub" id="lectureSub">Counting</div></div>
+<div class="butterfly">🦋</div>
+<div class="lecMain"><img id="lecImg" src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600"><div class="txt"><h2 id="lecBig">अ से अनार</h2><p id="lecWord">अनार - Pomegranate</p></div></div>
+<div class="speechBox" id="speechBox4">Lecture suno, phir Test dungi।<small>Test ke liye "Test do" bolo</small></div>
+<div class="heardBox" id="heardBox4">Tumne bola: -</div>
+<div id="scoreCard" class="scoreCard" style="display:none">
+<h3>🏆 Score Card</h3>
+<div class="scoreRow"><span>Is Test me:</span><span id="curScore">-</span></div>
+<div class="scoreRow"><span>Highest:</span><span id="highScore" class="green">-</span></div>
+<div class="scoreRow"><span>Lowest:</span><span id="lowScore" class="red">-</span></div>
+<div class="scoreRow"><span>Sahi ✅:</span><span id="correctCount" class="green">-</span></div>
+<div class="scoreRow"><span>Galat ❌:</span><span id="wrongCount" class="red">-</span></div>
+</div>
+<button class="micBtn" id="micBtn4">🎤</button>
+<div class="status" id="status4">Lecture chal raha hai...</div>
+<div><button class="backBtn" onclick="goPageVoice(3)">⬅️ Chapter bolo</button> <button class="backBtn" onclick="goPageVoice(2)">🏠 Content bolo</button></div>
 </div>
 
 <script>
-let curSubject='hindi', curIdx=0, recognition=null, isSpeaking=false, hv=null, ev=null, stars=0, quizQ=0, quizScore=0, quizQuestions=[], allScores=JSON.parse(localStorage.getItem('bolo_scores')||'[]');
-window.isQuizOn=false;
+let step='start', lang='hinglish', childName='', recognition=null, currentSubject='', currentLecture=1;
+let hv=null, ev=null, quizQ=0, quizScore=0, quizQuestions=[], allScores=JSON.parse(localStorage.getItem('bolo_scores')||'[]');
+let isSpeaking=false; window.isQuizOn=false;
+
+let DATA={
+maths:[
+{big:'1 से 10 तक',word:'एक, दो, तीन, चार, पाँच... दस',img:'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=600',title:'Counting 1 to 10',quiz:[{q:'पाँच के बाद क्या आता है? छह बोलो',a:'छह'},{q:'दस से पहले क्या आता है? नौ बोलो',a:'नौ'}]},
+{big:'11 से 20 तक',word:'ग्यारह, बारह, तेरह... बीस',img:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600',title:'Counting 11 to 20',quiz:[{q:'पंद्रह के बाद क्या आता है? सोलह बोलो',a:'सोलह'}]},
+{big:'21 से 50 तक',word:'इक्कीस से पचास तक',img:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600',title:'Counting 21 to 50',quiz:[{q:'बीस के बाद क्या आता है? इक्कीस बोलो',a:'इक्कीस'}]},
+{big:'7 का टेबल',word:'सात एकम सात, सात दूनी चौदह',img:'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=600',title:'Tables - 7 ka Table',quiz:[{q:'सात एकम कितना होता है? सात बोलो',a:'सात'}]},
+],
+hindi:[
+{big:'अ से अनार',word:'अनार - Pomegranate',img:'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600',title:'अ से अनार',quiz:[{q:'अ से क्या होता है? अनार बोलो',a:'अनार'},{q:'क से क्या होता है? कबूतर बोलो',a:'कबूतर'}]},
+{big:'आ से आम',word:'आम - Mango',img:'https://images.unsplash.com/photo-1553279768-865429fa0078?w=600',title:'आ से आम',quiz:[{q:'आ से क्या होता है? आम बोलो',a:'आम'}]},
+{big:'क से कबूतर',word:'कबूतर - Pigeon',img:'https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600',title:'क से कबूतर',quiz:[{q:'क से क्या होता है? कबूतर बोलो',a:'कबूतर'}]},
+{big:'चंदा मामा',word:'चंदा मामा दूर के, पुए पकाएं बूर के',img:'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600',title:'Kavita - Chanda Mama',quiz:[{q:'चंदा मामा कहाँ के? दूर के बोलो',a:'दूर'}]},
+],
+english:[
+{big:'A for Apple',word:'Apple - Seb',img:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600',title:'A for Apple',quiz:[{q:'A for what? Apple bolo',a:'apple'}]},
+{big:'B for Ball',word:'Ball - Gend',img:'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=600',title:'B for Ball',quiz:[{q:'B for what? Ball bolo',a:'ball'}]},
+{big:'C for Cat',word:'Cat - Billi',img:'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600',title:'C for Cat',quiz:[{q:'C for what? Cat bolo',a:'cat'}]},
+]
+};
 
 // ===== GOOGLE WALI LADKI KI AWAZ =====
 function pick(){
@@ -127,117 +149,150 @@ function pick(){
     || v.find(x=>x.lang==='hi-IN') || v[0];
   ev = v.find(x=>x.name==='Google US English')
     || v.find(x=>x.name.toLowerCase().includes('google') && x.lang==='en-IN')
-    || v.find(x=>x.lang==='en-IN')
-    || v.find(x=>x.lang.startsWith('en')) || v[0];
+    || v.find(x=>x.lang==='en-IN') || v.find(x=>x.lang.startsWith('en')) || v[0];
 }
 speechSynthesis.onvoiceschanged=pick; pick(); setTimeout(pick,1500); setTimeout(pick,3000);
 
-let DATA={
-hindi:[
-{letter:'अ',pron:'(a)',word:'अनार',img:'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600',color:'#ffb300',title:'Swar - अ से अनार',quiz:[{q:'अ से क्या होता है? अनार बोलो',a:'अनार'},{q:'अ की आवाज़ क्या है? अ बोलो',a:'अ'}]},
-{letter:'आ',pron:'(aa)',word:'आम',img:'https://images.unsplash.com/photo-1553279768-865429fa0078?w=600',color:'#7ec8f7',title:'Swar - आ से आम',quiz:[{q:'आ से क्या होता है? आम बोलो',a:'आम'}]},
-{letter:'इ',pron:'(e)',word:'इमली',img:'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600',color:'#ffb300',title:'Swar - इ से इमली',quiz:[{q:'इ से क्या होता है? इमली बोलो',a:'इमली'}]},
-{letter:'ई',pron:'(ee)',word:'ईंट',img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600',color:'#ff5da2',title:'Swar - ई से ईंट',quiz:[{q:'ई से क्या होता है? ईंट बोलो',a:'ईंट'}]},
-{letter:'क',pron:'(ka)',word:'कबूतर',img:'https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600',color:'#ffb300',title:'Vyanjan - क से कबूतर',quiz:[{q:'क से क्या होता है? कबूतर बोलो',a:'कबूतर'}]},
-{letter:'ख',pron:'(kha)',word:'खरगोश',img:'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=600',color:'#7ec8f7',title:'Vyanjan - ख से खरगोश',quiz:[{q:'ख से क्या होता है? खरगोश बोलो',a:'खरगोश'}]},
-{letter:'ग',pron:'(ga)',word:'गाय',img:'https://images.unsplash.com/photo-1546445317-29f4545e9d53?w=600',color:'#a3e635',title:'Vyanjan - ग से गाय',quiz:[{q:'ग से क्या होता है? गाय बोलो',a:'गाय'}]},
-],
-maths:[
-{letter:'1',pron:'(ek)',word:'एक सेब',img:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600',color:'#ff5da2',title:'Counting 1 to 10',quiz:[{q:'पाँच के बाद क्या आता है? छह बोलो',a:'छह'}]},
-{letter:'2',pron:'(do)',word:'दो आम',img:'https://images.unsplash.com/photo-1553279768-865429fa0078?w=600',color:'#ffb300',title:'Counting 11 to 20',quiz:[{q:'पंद्रह के बाद क्या आता है? सोलह बोलो',a:'सोलह'}]},
-{letter:'7',pron:'(saat)',word:'सात का टेबल',img:'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=600',color:'#7ec8f7',title:'Tables - 7 ka Table',quiz:[{q:'सात एकम कितना होता है? सात बोलो',a:'सात'}]},
-{letter:'+',pron:'(jod)',word:'जोड़ घटाव',img:'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=600',color:'#a3e635',title:'Plus Minus',quiz:[{q:'दो और दो कितने होते हैं? चार बोलो',a:'चार'}]},
-],
-english:[
-{letter:'A',pron:'(ae)',word:'Apple',img:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600',color:'#ff5da2',title:'A for Apple',quiz:[{q:'A for what? Apple bolo',a:'apple'}]},
-{letter:'B',pron:'(bee)',word:'Ball',img:'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=600',color:'#7ec8f7',title:'B for Ball',quiz:[{q:'B for what? Ball bolo',a:'ball'}]},
-{letter:'C',pron:'(see)',word:'Cat',img:'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600',color:'#ffb300',title:'C for Cat',quiz:[{q:'C for what? Cat bolo',a:'cat'}]},
-]
-};
-function goHome(){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('home').classList.add('active'); }
-function goBackSubject(){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('subjectPage').classList.add('active'); }
-function openSubject(s){
-  curSubject=s; document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('subjectPage').classList.add('active');
-  let titles={hindi:'HINDI 🅰️',maths:'MATHS 🔢',english:'ENGLISH 🔤'};
-  document.getElementById('subjectTitle').innerText=titles[s];
-  let list=document.getElementById('lectureList'); list.innerHTML='';
-  DATA[s].forEach((it,i)=>{
-    let d=document.createElement('div'); d.className='lectureCard'; d.innerHTML='<img src="'+it.img+'"><div class="info"><span class="tag">Lecture '+(i+1)+'</span><h3>'+it.title+'</h3><p>'+it.letter+' से '+it.word+' • Tap to Learn • Images ke saath</p></div>';
-    d.onclick=()=>openLecture(i); list.appendChild(d);
-  });
-  document.getElementById('speechSubject').innerText=titles[s]+' खुल गया! Lecture 1 बोलो या tap karo।';
-  speakText(titles[s]+' खुल गया! Lecture 1 बोलो या tap karo।',true);
+function goPage(n){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('page'+n).classList.add('active'); }
+function goPageVoice(n){
+  if(n===1){ step='content'; goPage(2); speak('क्या सीखना है? मैथ्स, हिन्दी या इंग्लिश बोलो।',true,()=>startListening(2)); return; }
+  if(n===2){ step='content'; goPage(2); speak('क्या सीखना है? मैथ्स, हिन्दी या इंग्लिश बोलो।',true,()=>startListening(2)); return; }
+  if(n===3){ step='chapter'; goPage(3); speak('लेक्चर बोलो।',true,()=>startListening(3)); return; }
 }
-function openVarnamala(){ openSubject('hindi'); }
-function openLecture(i){
-  curIdx=i; document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('lecturePage').classList.add('active');
-  document.getElementById('scoreCard').style.display='none'; showLecture();
-  let it=DATA[curSubject][curIdx];
-  document.getElementById('lectureTitle').innerText='Lecture '+(curIdx+1);
-  speakText('Lecture '+(curIdx+1)+' - '+it.title+'. '+it.letter+' से '+it.word+'! '+it.letter+' से '+it.word+' बोलो!', curSubject!=='english');
-}
-function showLecture(){
-  let it=DATA[curSubject][curIdx];
-  document.getElementById('bigLetter').innerText=it.letter;
-  document.getElementById('pronText').innerText=it.pron;
-  document.getElementById('wordImg').src=it.img;
-  document.getElementById('wordBar').innerText=it.word;
-  document.getElementById('wordBar').style.background=it.color;
-  document.getElementById('flipCard').classList.remove('flipped');
-  document.getElementById('speechLecture').innerText=it.letter+' से '+it.word+'! बोलो - '+it.letter+' से '+it.word+'!';
-}
-function nextLecture(){ curIdx=(curIdx+1)%DATA[curSubject].length; openLecture(curIdx); }
-function prevLecture(){ curIdx=(curIdx-1+DATA[curSubject].length)%DATA[curSubject].length; openLecture(curIdx); }
-function speakCurrent(){ let it=DATA[curSubject][curIdx]; speakText(it.letter+' से '+it.word+'! '+it.letter+' से '+it.word+' बोलो!', curSubject!=='english'); }
-function speakText(txt,isHindi,cb){
+function setSpeech(page,txt,small){ document.getElementById('speechBox'+page).innerHTML=txt+'<small>'+(small||'')+'</small>'; }
+function setHeard(page,txt){ document.getElementById('heardBox'+page).innerText='Tumne bola: '+txt; }
+function setMicState(state){ document.querySelectorAll('.micBtn').forEach(b=>{b.classList.remove('listening','speaking'); if(state==='listening')b.classList.add('listening'); if(state==='speaking')b.classList.add('speaking');}); }
+
+// ===== SPEAK - Bolte time Mic BAND, khatam hone ke baad Mic ON - NO TAP =====
+function speak(text,isHindi,cb){
   if(recognition) try{recognition.stop()}catch(e){}
-  isSpeaking=true; document.querySelectorAll('.micBtn').forEach(b=>b.classList.add('speaking'));
+  isSpeaking=true; setMicState('speaking');
   speechSynthesis.cancel();
-  let u=new SpeechSynthesisUtterance(txt);
+  let u=new SpeechSynthesisUtterance(text);
   u.lang=isHindi===false?'en-IN':'hi-IN';
   u.voice=isHindi===false?ev:hv;
   u.rate=0.85; u.pitch=1.1; u.volume=1;
-  u.onend=()=>{ isSpeaking=false; document.querySelectorAll('.micBtn').forEach(b=>b.classList.remove('speaking')); if(cb)cb(); };
-  u.onerror=()=>{ isSpeaking=false; document.querySelectorAll('.micBtn').forEach(b=>b.classList.remove('speaking')); if(cb)cb(); };
+  u.onend=()=>{ isSpeaking=false; setTimeout(()=>{ if(cb)cb(); },600); };
+  u.onerror=()=>{ isSpeaking=false; setTimeout(()=>{ if(cb)cb(); },600); };
   speechSynthesis.speak(u);
 }
-function startVoice(){
-  let SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ alert('Edge ya Chrome me kholo'); return; }
+function unlockAudio(){ document.querySelector('.tapHint').style.display='none'; startFlow(); }
+function startFlow(){
+  if(step!=='start' && step!=='mic') return;
+  step='mic';
+  setSpeech(1,'ओपन माइक बोलिए, माइक ऑन करिए।','Say Open Mic - Bas 1 baar');
+  speak('ओपन माइक बोलिए, माइक ऑन करिए।',true,()=>{ speak('Say Open Mic to start.',false,()=>startListening(1)); });
+}
+function startListening(pageNum){
+  if(isSpeaking) return;
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ alert('Edge / Chrome me kholo'); return; }
   if(recognition) try{recognition.stop()}catch(e){}
-  recognition=new SR(); recognition.lang='hi-IN'; recognition.continuous=false;
-  document.querySelectorAll('.micBtn').forEach(b=>b.classList.add('listening'));
+  recognition=new SR();
+  recognition.lang='hi-IN'; recognition.interimResults=false; recognition.continuous=false; recognition.maxAlternatives=3;
+  setMicState('listening');
+  let timeout=setTimeout(()=>{ try{recognition.stop()}catch(e){} },9000);
   recognition.onresult=(e)=>{
-    let h=e.results[0][0].transcript.toLowerCase();
-    document.querySelectorAll('.heard').forEach(el=>el.innerText='Tumne bola: '+h);
-    document.querySelectorAll('.micBtn').forEach(b=>b.classList.remove('listening'));
-    if(window.isQuizOn){
-      let correct=quizQuestions[quizQ].a.toLowerCase();
-      if(h.includes(correct)){ quizScore++; speakText('Wah! Sahi jawab! ✅',true,()=>{ quizQ++; askQuiz(); }); }
-      else { speakText('Koi baat nahi, sahi jawab hai '+correct+'. Chalo agla sawal.',true,()=>{ quizQ++; askQuiz(); }); }
-      return;
-    }
-    if(h.includes('test')){ startQuiz(); return; }
-    if(h.includes('varnamala')||h.includes('hindi')) openSubject('hindi');
-    else if(h.includes('maths')||h.includes('ganit')) openSubject('maths');
-    else if(h.includes('english')) openSubject('english');
-    else if(h.includes('next')||h.includes('aage')) nextLecture();
-    else if(h.includes('previous')||h.includes('piche')) prevLecture();
-    else if(h.includes('wapas')||h.includes('back')||h.includes('home')) goHome();
-    else if(h.match(/\d+/)){ let n=parseInt(h.match(/\d+/)[0]); if(n>=1 && n<=DATA[curSubject].length) openLecture(n-1); }
-    else { stars++; document.getElementById('starCount').innerText=stars; speakText('Wah! Bahut badhiya! ⭐',true); }
+    clearTimeout(timeout);
+    let heard=e.results[0][0].transcript.toLowerCase().trim();
+    setHeard(pageNum,heard); setMicState(''); handle(heard,pageNum);
   };
-  recognition.onerror=()=>{ document.querySelectorAll('.micBtn').forEach(b=>b.classList.remove('listening')); };
-  try{ recognition.start(); }catch(e){}
+  recognition.onerror=(e)=>{
+    clearTimeout(timeout); setMicState('');
+    if(e.error==='not-allowed'){ alert('Mic Allow karo - Address bar me Lock > Mic Allow'); return; }
+    setTimeout(()=>startListening(pageNum),1000);
+  };
+  recognition.onend=()=>{ clearTimeout(timeout); setMicState(''); };
+  try{ recognition.start(); }catch(e){ setTimeout(()=>startListening(pageNum),800); }
+}
+function handle(h,page){
+  // QUIZ - Jawab sunna
+  if(window.isQuizOn){ checkAnswer(h); return; }
+  if(step==='mic'){
+    if(h.includes('mic')||h.includes('माइक')||h.includes('open')||h.includes('ओपन')||h.includes('on')||h.includes('haan')||h.includes('start')) askLang();
+    else speak('फिर से बोलिए, ओपन माइक बोलिए।',true,()=>startListening(1));
+    return;
+  }
+  if(step==='lang'){
+    if(h.includes('hindi')||h.includes('हिन्दी')||h.includes('हिंदी')||h.includes('hinglish')){ lang='hinglish'; document.getElementById('santooCard').classList.add('active'); speak('बहुत बढ़िया! चलो हिंग्लिश में सीखते हैं!',true,()=>askName()); }
+    else if(h.includes('english')||h.includes('इंग्लिश')){ lang='english'; document.getElementById('satyaCard').classList.add('active'); speak('Great! Let us learn in English!',false,()=>askName()); }
+    else speak('फिर से बोलिए, हिन्दी या इंग्लिश।',true,()=>startListening(1));
+    return;
+  }
+  if(step==='name'){ if(h.length<2){ askName(); return; } childName=h.replace('mera naam','').replace('my name is','').replace('मेरा नाम','').trim(); childName=childName.charAt(0).toUpperCase()+childName.slice(1); greet(); return; }
+  if(step==='content'){
+    if(h.includes('math')||h.includes('ganit')||h.includes('गणित')||h.includes('maths')) openSubject('maths');
+    else if(h.includes('hindi')||h.includes('हिन्दी')||h.includes('हिंदी')) openSubject('hindi');
+    else if(h.includes('english')||h.includes('इंग्लिश')) openSubject('english');
+    else if(h.includes('wapas')||h.includes('back')){ step='mic'; goPage(1); speak('हिन्दी या इंग्लिश बोलो।',true,()=>startListening(1)); }
+    else speak('मैथ्स, हिन्दी या इंग्लिश बोलो।',true,()=>startListening(2));
+    return;
+  }
+  if(step==='chapter'){
+    let num=parseInt((h.match(/\d+/)||[])[0]||'0');
+    if(h.includes('lecture')||h.includes('chapter')||num>0){ openLecture(num||1); }
+    else if(h.includes('wapas')||h.includes('back')||h.includes('content')){ step='content'; goPage(2); speak('मैथ्स, हिन्दी या इंग्लिश बोलो।',true,()=>startListening(2)); }
+    else speak('लेक्चर 1 बोलो।',true,()=>startListening(3));
+    return;
+  }
+  if(step==='afterLecture'){
+    if(h.includes('haan')||h.includes('yes')||h.includes('test')||h.includes('phir')) startQuiz();
+    else if(h.includes('wapas')||h.includes('back')){ step='chapter'; goPage(3); speak('लेक्चर बोलो।',true,()=>startListening(3)); }
+    else if(h.includes('next')||h.includes('aage')) openLecture(currentLecture+1);
+    else if(h.includes('previous')||h.includes('piche')) openLecture(currentLecture-1);
+    else speak('टेस्ट देना है? हाँ बोलो।',true,()=>startListening(4));
+    return;
+  }
+}
+function askLang(){ step='lang'; setSpeech(1,'हिन्दी के लिए हिन्दी बोलिए, इंग्लिश के लिए इंग्लिश बोलिए।','Say Hindi or English - Tap nahi'); speak('हिन्दी के लिए हिन्दी बोलिए, इंग्लिश के लिए इंग्लिश बोलिए।',true,()=>startListening(1)); }
+function askName(){ step='name'; setSpeech(1,'आपका नाम क्या है?','What is your name? - Bolke batao'); speak('आपका नाम क्या है?',true,()=>startListening(1)); }
+function greet(){
+  step='content'; goPage(2);
+  document.getElementById('welcomeText').innerText='नमस्ते '+childName+'!';
+  setSpeech(2,'नमस्ते '+childName+'! क्या सीखना है? मैथ्स, हिन्दी या इंग्लिश बोलो।','Sirf bolo');
+  speak('नमस्ते '+childName+'! क्या सीखना है? मैथ्स, हिन्दी या इंग्लिश बोलो।',true,()=>startListening(2));
+}
+function openSubject(sub){
+  currentSubject=sub; step='chapter'; goPage(3);
+  let title=sub==='maths'?'MATHS 🔢':sub==='hindi'?'HINDI 🅰️':'ENGLISH 🔤';
+  document.getElementById('subjectTitle').innerText=title;
+  let list=document.getElementById('chapterList'); list.innerHTML='';
+  DATA[sub].forEach((it,i)=>{
+    let d=document.createElement('div'); d.className='lecCard'; d.innerHTML='<img src="'+it.img+'"><div><b>Lecture '+(i+1)+' - '+it.title+'</b><br><span>'+it.big+' • Bolke kholo - Lecture '+(i+1)+' bolo</span></div>';
+    list.appendChild(d);
+  });
+  setSpeech(3,title+' खुल गया! लेक्चर 1 बोलो।','Tap nahi, sirf bolo');
+  speak(title+' खुल गया! लेक्चर 1 बोलो।',true,()=>startListening(3));
+}
+function openLecture(num){
+  if(num<1) num=1; if(num>DATA[currentSubject].length) num=DATA[currentSubject].length;
+  currentLecture=num; step='afterLecture'; goPage(4);
+  document.getElementById('scoreCard').style.display='none';
+  let it=DATA[currentSubject][currentLecture-1];
+  document.getElementById('lectureTitle').innerText='Lecture '+num;
+  document.getElementById('lectureSub').innerText=it.title;
+  document.getElementById('lecImg').src=it.img;
+  document.getElementById('lecBig').innerText=it.big;
+  document.getElementById('lecWord').innerText=it.word;
+  setSpeech(4,'Lecture '+num+' - '+it.title+'. '+it.big+'.','Test ke liye "Test do" bolo');
+  // Lecture bolke sunayegi, phir khud hi Test ke liye puchegi - Tap nahi
+  speak('लेक्चर '+num+' - '+it.title+'. '+it.big+'. '+it.word+'. अब टेस्ट करते हैं? हाँ बोलो, या टेस्ट दो बोलो।',true,()=>startListening(4));
 }
 function startQuiz(){
-  window.isQuizOn=true;
-  let it=DATA[curSubject][curIdx]; quizQuestions=it.quiz; quizQ=0; quizScore=0; askQuiz();
+  window.isQuizOn=true; quizQ=0; quizScore=0;
+  quizQuestions=DATA[currentSubject][currentLecture-1].quiz;
+  askQuiz();
 }
 function askQuiz(){
   if(quizQ>=quizQuestions.length){ showScore(); return; }
   let q=quizQuestions[quizQ];
-  document.getElementById('speechLecture').innerText=q.q;
-  speakText(q.q,true,()=>{ setTimeout(()=>startVoice(),700); });
+  setSpeech(4,q.q,'Bolke jawab do - Tap nahi');
+  speak(q.q,true,()=>startListening(4));
+}
+function checkAnswer(heard){
+  let correct=quizQuestions[quizQ].a.toLowerCase(); let ok=heard.includes(correct);
+  if(ok){ quizScore++; speak('वाह! सही जवाब! ✅',true,()=>{ quizQ++; askQuiz(); }); }
+  else { speak('कोई बात नहीं, सही जवाब है '+correct+'. चलो अगला सवाल।',true,()=>{ quizQ++; askQuiz(); }); }
 }
 function showScore(){
   window.isQuizOn=false;
@@ -250,19 +305,15 @@ function showScore(){
   document.getElementById('lowScore').innerText=low+'%';
   document.getElementById('correctCount').innerText=quizScore+' ✅';
   document.getElementById('wrongCount').innerText=(total-quizScore)+' ❌';
-  let msg='';
-  if(percent===100) msg='Hurray! Tum to superstar ho!';
-  else if(percent>=70) msg='Great! Bahut badhiya!';
-  else if(percent===0) msg='Koi baat nahi, phir se seekhenge!';
-  else msg='Good try! Chalo phir se seekhte hain!';
   let speakMarks='Test khatam! Tumhe '+total+' me se '+quizScore+' number mile! '+percent+' percent aaye! ';
   if(quizScore===total) speakMarks+='Pure number aaye! Wah! Tum to superstar ho!';
   else if(percent>=70) speakMarks+='Bahut badhiya! Tumne bahut accha kiya!';
   else if(percent===0) speakMarks+='Koi baat nahi, hum phir se seekhenge!';
   else speakMarks+='Good try! Chalo phir se seekhte hain!';
-  document.getElementById('speechLecture').innerText='Score: '+quizScore+'/'+total+' - '+percent+'% - '+msg;
-  speakText(speakMarks,true);
+  setSpeech(4,'Score: '+quizScore+'/'+total+' - '+percent+'% - '+speakMarks,'Agla lecture ke liye "Next" bolo');
+  speak(speakMarks+' Agla lecture chahiye to Next bolo, wapas jana hai to Back bolo.',true,()=>startListening(4));
 }
+window.onload=()=>{ setTimeout(()=>{ try{ startFlow(); }catch(e){} },800); };
 </script>
 </body>
 </html>
