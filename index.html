@@ -36,6 +36,7 @@ body{background:#FFF7ED;min-height:100vh;display:flex;flex-direction:column;alig
 <h1>🌸 Bolo Seekho 🌸</h1>
 <p>Blind bachon ke liye - Sirf Awaz Se Seekho<br>Screen pe <b>KAHIN BHI</b> ek baar touch karo</p>
 <div class="big">👆 KAHIN BHI TOUCH KARO</div>
+<p style="font-size:15px;color:#ccc;margin-top:12px">Touch karte hi Santoo bolegi</p>
 </div>
 
 <div class="top"><h1>🌸 Bolo Seekho 🌸</h1></div>
@@ -53,7 +54,7 @@ body{background:#FFF7ED;min-height:100vh;display:flex;flex-direction:column;alig
 </div>
 
 <script>
-let step='start', recognition=null, isListening=false, started=false, isSpeaking=false, lastSpeakEnd=0, listeningNow=false;
+let step='start', recognition=null, isListening=false, started=false, isSpeaking=false, lastSpeakEnd=0, childName='';
 const speakText=document.getElementById('speakText');
 const statusEl=document.getElementById('status');
 const heardEl=document.getElementById('heard');
@@ -64,16 +65,16 @@ const satyaCard=document.getElementById('satyaCard');
 
 function setMicUI(on, label){
   bigMic.classList.remove('on'); if(on) bigMic.classList.add('on');
-  micLabel.textContent=label||(on?'Mic ON Hai - Ab Bolo!':'Mic Band Hai - Santoo Bol Rahi Hai');
+  micLabel.textContent=label||(on?'Mic ON Hai - Ab Bolo!':'Mic Band Hai - Teacher Bol Rahi Hai');
 }
 function showTeacher(who){
   santooCard.classList.remove('show'); satyaCard.classList.remove('show');
   if(who==='santoo') santooCard.classList.add('show'); else satyaCard.classList.add('show');
 }
-function stopMic(){ listeningNow=false; if(recognition){ try{recognition.abort();}catch(e){} } isListening=false; setMicUI(false); }
+function stopMic(){ if(recognition){ try{recognition.abort();}catch(e){} } isListening=false; setMicUI(false); }
 function unlockAwaz(){ try{ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u); speechSynthesis.resume(); }catch(e){} }
 
-// Ek baar me ek hi awaz bolegi - Queue system
+// Queue - ek baar me ek hi bolega, loop nahi hoga
 let queue=[], speakingQueue=false;
 function speak(text, langCode, who, onEnd){
   queue.push({text,langCode,who,onEnd});
@@ -90,42 +91,50 @@ function playNext(){
   let card = item.who==='santoo'?santooCard:satyaCard;
   card.classList.add('speaking');
   const u=new SpeechSynthesisUtterance(item.text);
-  u.lang=item.langCode; u.rate=0.9; u.volume=1;
+  u.lang=item.langCode; u.rate=0.92; u.volume=1;
   let voices=speechSynthesis.getVoices();
   let v=voices.find(v=>v.lang && v.lang.toLowerCase().includes('hi'));
   if(v && item.langCode.includes('hi')) u.voice=v;
   u.onend=()=>{
     card.classList.remove('speaking'); isSpeaking=false; lastSpeakEnd=Date.now();
     if(item.onEnd) item.onEnd();
-    // Agar aur bhi bolna hai to pehle wo bolo, nahi to 2 sec baad mic kholo
-    if(queue.length>0){ setTimeout(playNext, 300); }
+    if(queue.length>0){ setTimeout(playNext, 400); }
     else { setTimeout(()=>{ if(started) startRecognition(); }, 2000); }
   };
-  u.onerror=()=>{ card.classList.remove('speaking'); isSpeaking=false; lastSpeakEnd=Date.now(); if(queue.length>0) setTimeout(playNext,300); else setTimeout(()=>{if(started) startRecognition();},2000); };
+  u.onerror=()=>{ card.classList.remove('speaking'); isSpeaking=false; lastSpeakEnd=Date.now(); if(queue.length>0) setTimeout(playNext,400); else setTimeout(()=>{if(started) startRecognition();},2000); };
   speechSynthesis.speak(u);
 }
 function show(t,sub=''){speakText.innerHTML=t+(sub?`<small>${sub}</small>`:'');}
 function testAwaz(){ unlockAwaz(); speak('Namaste! Awaz aa rahi hai! Main Santoo hu!','hi-IN','santoo'); }
 
+// Naam saaf karna - "mera naam Shivangi hai" se sirf "Shivangi" nikalna
+function cleanName(txt){
+  let n=txt.replace(/mera naam|my name is|my name|mera naan|naam hai|hai|mera|main|i am|i'm|am/g,'').trim();
+  n=n.replace(/[^a-zA-Z\u0900-\u097F ]/g,'').trim();
+  if(n.length>20) n=n.split(' ').slice(-1)[0];
+  if(!n) n=txt;
+  // Pehla akshar bada
+  return n.charAt(0).toUpperCase()+n.slice(1);
+}
+
 function startRecognition(){
   if(isSpeaking || speakingQueue) return;
   if(Date.now()-lastSpeakEnd < 1800){ setTimeout(startRecognition, 700); return; }
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){ statusEl.textContent='Chrome me kholo, ye browser mic support nahi karta'; return; }
+  if(!SR){ statusEl.textContent='Chrome me kholo'; return; }
   if(isListening) return;
   if(recognition) try{recognition.abort();}catch(e){}
   recognition=new SR();
-  recognition.lang = (step==='askedNameEnglish')?'en-IN':'hi-IN';
+  recognition.lang = (step==='askedNameEnglish'||step==='lectureEnglish')?'en-IN':'hi-IN';
   recognition.interimResults=false; recognition.continuous=false;
-  recognition.onstart=()=>{ isListening=true; listeningNow=true; setMicUI(true); statusEl.textContent='Mic: Sun raha hu... Bolo!'; };
+  recognition.onstart=()=>{ isListening=true; setMicUI(true); statusEl.textContent='Mic: Sun raha hu... Bolo!'; };
   recognition.onend=()=>{
-    isListening=false; listeningNow=false;
+    isListening=false;
     if(started && !isSpeaking && !speakingQueue){ setTimeout(()=>{ if(started && !isSpeaking && !speakingQueue) startRecognition(); }, 1200); }
   };
   recognition.onresult=(e)=>{
     const txt=e.results[0][0].transcript.toLowerCase().trim();
-    // Santoo ki khud ki awaz ko ignore karo
-    if(txt.includes('mic open')||txt.includes('open the mic')||txt.includes('hindi bhasha')||txt.includes('for english')||txt.includes('mai santoo')||txt.includes('main santoo')) return;
+    if(txt.includes('mic open')||txt.includes('open the mic')||txt.includes('hindi bhasha')||txt.includes('for english')||txt.includes('mai santoo')||txt.includes('screen pe')) return;
     if(Date.now()-lastSpeakEnd < 2000) return;
     heardEl.textContent='Tumne bola: '+txt;
     handleAnswer(txt);
@@ -138,42 +147,52 @@ function handleAnswer(txt){
   if(step==='waitLang'){
     if(txt.includes('hindi')||txt.includes('हिंदी')||txt.includes('hind')){
       step='askedNameHindi';
-      show('नमस्कार मैं संतू हूँ, आपका नाम क्या है।','Namaskar');
-      speak('नमस्कार मैं संतू हूँ, आपका नाम क्या है।','hi-IN','santoo');
+      show('नमस्कार मेरा नाम संतू है। तुम्हारा नाम क्या है।','Namaskar Mera Naam Santoo Hai');
+      speak('नमस्कार मेरा नाम संतू है। तुम्हारा नाम क्या है।','hi-IN','santoo');
     } else if(txt.includes('english')||txt.includes('angrezi')||txt.includes('inglish')||txt.includes('inglis')){
       step='askedNameEnglish';
-      show("Hi. I am Satya, what's your name?",'Hi');
-      speak("Hi. I am Satya, what's your name?",'en-IN','satya');
+      show("Hi! My name is Satya. What is your name?",'Hi! My Name Is Satya');
+      speak("Hi! My name is Satya. What is your name?",'en-IN','satya');
     } else {
       show('Samajh nahi aaya, Hindi ya English bolo','Dobara bolo');
       speak('Samajh nahi aaya. Hindi ke liye Hindi bolo. English ke liye English bolo.','hi-IN','santoo');
     }
   }
   else if(step==='askedNameHindi'){
-    show('Namaskar! Tumhara naam bahut pyara hai!','Bahut Achha!');
-    speak('नमस्कार! तुम्हारा नाम बहुत प्यारा है!','hi-IN','santoo');
-    step='doneHindi';
+    childName=cleanName(txt);
+    step='lectureHindi';
+    show('बहुत प्यारा नाम है '+childName+'!','Bahut Pyara Naam Hai');
+    speak('बहुत प्यारा नाम है '+childName+'!','hi-IN','santoo',()=>{
+      show('Chalo '+childName+', ab padhai shuru karte hai!','Chalo Padhai Shuru Karte Hai');
+      speak('Chalo '+childName+', ab padhai shuru karte hai! Aaj hum ginti seekhenge. Mere saath bolo. Ek, Do, Teen, Chaar, Paanch. Bahut achhe!','hi-IN','santoo');
+    });
   }
   else if(step==='askedNameEnglish'){
-    show('Hello! Nice name!','Very Nice!');
-    speak('Hello! Nice to meet you! Your name is very nice!','en-IN','satya');
-    step='doneEnglish';
+    childName=cleanName(txt);
+    step='lectureEnglish';
+    show('Ok '+childName+', lets study!','Ok Lets Study');
+    speak('Ok '+childName+', lets study!','en-IN','satya',()=>{
+      show('Today we will learn A B C! Repeat after me. A, B, C, D! Very good '+childName+'!','Today We Learn ABC');
+      speak('Today we will learn A B C! Repeat after me. A, B, C, D! Very good '+childName+'!','en-IN','satya');
+    });
   }
 }
 
-function askLanguage(){
-  step='waitLang';
-  show('Hi mai Santoo hu, Hindi ke liye Hindi bolo','Hi Main Santoo Hu');
-  speak('Hi mai Santoo hu, Hindi bhasha ke liye Hindi boliye','hi-IN','santoo',()=>{
-    show('For English say English','For English say English');
-    speak('For English language say English','en-IN','satya');
-  });
-}
+// SHURUAT WALI VOICE - Touch karte hi bolegi
 function startApp(){
   if(started) return; started=true;
   unlockAwaz();
   document.getElementById('startOverlay').style.display='none';
-  askLanguage();
+  step='waitLang';
+  show('Screen pe kahin bhi ek baar touch karo...','Welcome!');
+  // 1. Pehle touch wali voice, 2. Phir language pucho
+  speak('Screen pe kahin bhi ek baar touch karo. Main tumhari teacher hu.','hi-IN','santoo',()=>{
+    show('Hi mai Santoo hu, Hindi ke liye Hindi bolo','Hi Main Santoo Hu');
+    speak('Hi mai Santoo hu, Hindi bhasha ke liye Hindi boliye','hi-IN','santoo',()=>{
+      show('For English say English','For English Say English');
+      speak('For English language say English','en-IN','satya');
+    });
+  });
 }
 if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged=()=>{ speechSynthesis.getVoices(); }; }
 document.addEventListener('touchstart',()=>{ if(!started) startApp(); });
