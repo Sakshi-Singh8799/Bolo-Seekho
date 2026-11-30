@@ -3,292 +3,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bolo Seekho - Santoo Satya Final</title>
+<meta name="google" content="notranslate">
+<title>Bolo Seekho - Step 1</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#0f0a2e;color:#fff;min-height:100vh;padding:14px;padding-bottom:20px}
-.logo{text-align:center;font-size:34px;font-weight:900}.logo span{background:linear-gradient(90deg,#ff5da2,#ffb300);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{text-align:center;color:#c4b5fd;font-size:13px}
-.page{display:none}.page.active{display:block}
-.bigBtn{width:100%;padding:16px;border:none;border-radius:20px;font-size:19px;font-weight:900;cursor:pointer;margin:8px 0;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.hindiBtn{background:linear-gradient(90deg,#ec4899,#be185d)}
-.engBtn{background:linear-gradient(90deg,#3b82f6,#1d4ed8)}
-.mathBtn{background:linear-gradient(90deg,#f59e0b,#d97706);color:#000}
-.lecBtn{background:#fff;color:#111}
-.greenBtn{background:#22c55e;color:#fff}
-.backBtn{background:rgba(255,255,255,.15);color:#fff;border:1px solid #fff;padding:8px 14px;border-radius:20px;cursor:pointer}
-.card{background:#fff;color:#111;border-radius:22px;padding:14px;margin:10px 0;text-align:center}
-.card img{width:100%;height:170px;object-fit:cover;border-radius:14px}
-.card h2{font-size:26px;margin-top:8px}.card p{color:#666;font-size:14px}
-.teachers{display:flex;gap:10px}
-.tCard{flex:1;background:#fff;color:#111;border-radius:22px;padding:14px;text-align:center;cursor:pointer}
+body{background:#0f0a2e;color:#fff;min-height:100vh;padding:16px;text-align:center}
+.logo{font-size:36px;font-weight:900}.logo span{background:linear-gradient(90deg,#ff5da2,#ffb300);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#c4b5fd;font-size:13px}
+.teacherBox{display:flex;gap:12px;margin:16px 0}
+.tCard{flex:1;background:#fff;color:#111;border-radius:24px;padding:16px;cursor:pointer}
 .tCard.selected{border:5px solid #ffca28;transform:scale(1.03)}
-.tCard .av{font-size:64px}
-.speechBox{background:#fff;color:#111;border-radius:16px;padding:14px;font-weight:700;text-align:center;margin:10px 0;font-size:18px}
-.heard{background:#000;color:#ffeb3b;padding:8px;border-radius:10px;text-align:center;font-size:13px;margin:6px 0}
-.micBtn{width:84px;height:84px;border-radius:50%;border:4px solid #fff;background:#ff2e7a;font-size:38px;display:block;margin:12px auto;cursor:pointer}
+.tCard .av{font-size:70px}
+.tCard b{font-size:20px}
+.speechBox{background:#fff;color:#111;border-radius:18px;padding:16px;font-weight:700;font-size:18px;margin:12px 0;min-height:84px;display:flex;align-items:center;justify-content:center;line-height:1.4}
+.heard{background:#000;color:#ffeb3b;padding:8px;border-radius:10px;font-size:13px}
+.micBtn{width:92px;height:92px;border-radius:50%;border:4px solid #fff;background:#ff2e7a;font-size:42px;margin:14px auto;cursor:pointer;display:block}
 .micBtn.listening{background:#00e676;animation:pulse 1s infinite}
 .micBtn.speaking{background:#ff9f1c}
 @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
-.status{text-align:center;background:rgba(255,255,255,.15);padding:7px;border-radius:20px;font-size:13px}
-.flex{display:flex;gap:8px}.flex button{flex:1}
-.inputName{width:100%;padding:14px;border-radius:14px;border:none;font-size:17px;font-weight:700;text-align:center;margin:8px 0}
-.scoreCard{background:#fff;color:#111;border-radius:16px;padding:12px;margin:10px 0}
-.scoreRow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eee;font-weight:700}
-.teacherBadge{text-align:center;background:#ffca28;color:#000;padding:6px;border-radius:20px;font-weight:900;margin:8px 0}
+.bigBtn{width:100%;padding:16px;border:none;border-radius:20px;font-size:18px;font-weight:900;cursor:pointer;margin:8px 0;color:#fff}
+.hindiBtn{background:linear-gradient(90deg,#ec4899,#be185d)}
+.engBtn{background:linear-gradient(90deg,#3b82f6,#1d4ed8)}
+.hingBtn{background:linear-gradient(90deg,#f59e0b,#d97706);color:#000}
+.greenBtn{background:#22c55e}
+.status{background:rgba(255,255,255,.15);padding:8px;border-radius:20px;font-size:13px}
 </style>
 </head>
-<body>
+<body class="notranslate" translate="no">
 
 <div class="logo">BOLO <span>SEEKHO</span></div>
-<div class="sub">Santoo - Hindi Teacher • Satya - English Teacher</div>
+<div class="sub">Step 1 - Welcome • Teacher • Naam • Language • Voice Only</div>
 
-<!-- PAGE 1 : TEACHER CHUNO - SANTOO / SATYA -->
-<div id="page1" class="page active">
-<div class="speechBox" id="speech1">Namaste! Teacher chuno - Santoo ya Satya?</div>
-<div class="heard" id="heard1">Tumne bola: -</div>
+<div class="speechBox" id="speechBox">Namaste! Teacher chuno - Santoo ya Satya?</div>
+<div class="heard" id="heardBox">Tumne bola: -</div>
 
-<h3 style="margin-top:10px">👩‍🏫 Teacher Chuno - Tap ya Bolo:</h3>
-<div class="teachers">
-<div class="tCard" id="cardSantoo" onclick="chooseTeacher('hindi')">
-<div class="av">👧🏻</div><b style="font-size:20px">Santoo</b><br><b style="color:#be185d">HINDI TEACHER</b><br><small>Hindi me padhayengi</small><br><small>Tap karo ya "Santoo" bolo</small>
+<div class="teacherBox">
+<div class="tCard" id="cardSantoo" onclick="pickTeacher('santoo')">
+<div class="av">👧🏻</div><b>Santoo</b><br><b style="color:#be185d">HINDI TEACHER</b><br><small>Tap ya "Santoo" bolo</small>
 </div>
-<div class="tCard" id="cardSatya" onclick="chooseTeacher('english')">
-<div class="av">👦🏻</div><b style="font-size:20px">Satya</b><br><b style="color:#1d4ed8">ENGLISH TEACHER</b><br><small>English me padhayenge</small><br><small>Tap karo ya "Satya" bolo</small>
+<div class="tCard" id="cardSatya" onclick="pickTeacher('satya')">
+<div class="av">👦🏻</div><b>Satya</b><br><b style="color:#1d4ed8">ENGLISH TEACHER</b><br><small>Tap ya "Satya" bolo</small>
 </div>
 </div>
 
 <div id="langBox" style="display:none">
-<h3 style="margin-top:14px">🌐 Language Confirm Karo:</h3>
-<button class="bigBtn hindiBtn" id="btnHindi" onclick="confirmTeacher('hindi')">🇮🇳 SANTOO SE HINDI SEEKHNA HAI<br><small>Tap ya "Hindi" bolo</small></button>
-<button class="bigBtn engBtn" id="btnEnglish" onclick="confirmTeacher('english')">🇬🇧 SATYA SE ENGLISH SEEKHNA HAI<br><small>Tap ya "English" bolo</small></button>
+<h3>🌐 Language Chuno:</h3>
+<button class="bigBtn hindiBtn" onclick="pickLang('hindi')">🇮🇳 HINDI<br><small>"Hindi" bolo ya tap karo</small></button>
+<button class="bigBtn engBtn" onclick="pickLang('english')">🇬🇧 ENGLISH<br><small>"English" bolo ya tap karo</small></button>
+<button class="bigBtn hingBtn" onclick="pickLang('hinglish')">🇮🇳🇬🇧 HINGLISH<br><small>"Hinglish" bolo ya tap karo</small></button>
 </div>
 
-<button class="micBtn" onclick="startVoice()">🎤</button>
-<div class="status" id="status1">Santoo / Satya bolo ya tap karo</div>
+<button class="micBtn" id="micBtn" onclick="startVoice()">🎤</button>
+<div class="status" id="statusText">Mic ON karne ke liye 🎤 dabao, phir bolo</div>
 <button class="bigBtn greenBtn" onclick="startVoice()">▶️ MIC ON KARO - BOLO</button>
-</div>
-
-<!-- PAGE 2 : GREET + NAME - WAHI TEACHER POOCHEGA -->
-<div id="page2" class="page">
-<div class="teacherBadge" id="teacherBadge2">👧🏻 Santoo - Hindi Teacher</div>
-<div class="speechBox" id="speech2">Namaste! Main Santoo hu!</div>
-<div class="heard" id="heard2">Tumne bola: -</div>
-<input class="inputName" id="nameInput" placeholder="Naam yaha likho ya bolke batao">
-<button class="bigBtn greenBtn" id="nextNameBtn" onclick="saveName()">✅ Aage Badho</button>
-<button class="micBtn" onclick="startVoice()">🎤</button>
-<div class="status">Naam bolo ya likh ke Next dabao</div>
-<button class="backBtn" onclick="showPage(1)">⬅️ Teacher Badlo</button>
-</div>
-
-<!-- PAGE 3 : SUBJECT -->
-<div id="page3" class="page">
-<div class="teacherBadge" id="teacherBadge3">👧🏻 Santoo</div>
-<div class="speechBox" id="speech3">Kya seekhna hai?</div>
-<div class="heard" id="heard3">Tumne bola: -</div>
-<button class="bigBtn mathBtn" onclick="openSubject('maths')">🔢 1. MATHS<br><small>"Maths" bolo ya tap karo</small></button>
-<button class="bigBtn hindiBtn" onclick="openSubject('hindi')">🅰️ 2. HINDI<br><small>"Hindi" bolo ya tap karo</small></button>
-<button class="bigBtn engBtn" onclick="openSubject('english')">🔤 3. ENGLISH<br><small>"English" bolo ya tap karo</small></button>
-<button class="micBtn" onclick="startVoice()">🎤</button>
-<div class="status">Bolo ya Tap karo</div>
-<button class="backBtn" onclick="showPage(1)">⬅️ Teacher Badlo</button>
-</div>
-
-<!-- PAGE 4 : LECTURE LIST -->
-<div id="page4" class="page">
-<div class="teacherBadge" id="teacherBadge4">👧🏻 Santoo</div>
-<div class="speechBox" id="speech4">Lecture chuno</div>
-<div class="heard" id="heard4">Tumne bola: -</div>
-<div id="lectureList"></div>
-<button class="micBtn" onclick="startVoice()">🎤</button>
-<div class="status">Lecture 1 bolo ya tap karo</div>
-<button class="backBtn" onclick="showPage(3)">⬅️ Subject Wapas</button>
-</div>
-
-<!-- PAGE 5 : LECTURE + TEST -->
-<div id="page5" class="page">
-<div class="teacherBadge" id="teacherBadge5">👧🏻 Santoo</div>
-<div class="speechBox" id="speech5">Lecture suno</div>
-<div class="heard" id="heard5">Tumne bola: -</div>
-<div class="card"><img id="lecImg" src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600"><h2 id="lecBig">अ से अनार</h2><p id="lecWord">अनार - Pomegranate</p></div>
-<button class="bigBtn greenBtn" onclick="startQuiz()">📝 TEST DO - Tap ya "Test do" bolo</button>
-<button class="bigBtn lecBtn" onclick="speakCurrent()">🔊 PHIR SE SUNO</button>
-<div class="flex"><button class="bigBtn lecBtn" onclick="prevLecture()">⬅️ Previous</button><button class="bigBtn lecBtn" onclick="nextLecture()">Next ➡️</button></div>
-<div id="scoreCard" class="scoreCard" style="display:none"><h3>🏆 Score Card</h3><div class="scoreRow"><span>Is Test me:</span><span id="curScore">-</span></div><div class="scoreRow"><span>Highest:</span><span id="highScore">-</span></div><div class="scoreRow"><span>Lowest:</span><span id="lowScore">-</span></div><div class="scoreRow"><span>Sahi ✅:</span><span id="correctCount">-</span></div><div class="scoreRow"><span>Galat ❌:</span><span id="wrongCount">-</span></div></div>
-<button class="micBtn" onclick="startVoice()">🎤</button>
-<div class="status">Test do bolo ya button dabao</div>
-<button class="backBtn" onclick="showPage(4)">⬅️ Lecture List</button>
-</div>
+<div class="status" style="margin-top:10px" id="step1Done">Step 1 - Abhi Home Screen nahi hai, wo Step 2 me banayenge</div>
 
 <script>
-let teacher='hindi', childName='', curSubject='hindi', curIdx=0, recognition=null, hv=null, ev=null, quizQ=0, quizScore=0, quizQuestions=[], allScores=JSON.parse(localStorage.getItem('bolo_scores')||'[]'), isQuizOn=false, currentPage=1;
+let teacher='', childName='', lang='', step='teacher', recognition=null, hv=null, ev=null, failCount=0;
 
-let DATA={
-maths:[
-{big:'1 से 10 तक',word:'एक, दो, तीन, चार, पाँच... दस',img:'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=600',title:'Counting 1 to 10',quiz:[{q:'पाँच के बाद क्या आता है? छह बोलो',a:'छह'},{q:'दस से पहले क्या आता है? नौ बोलो',a:'नौ'}]},
-{big:'11 से 20 तक',word:'ग्यारह से बीस',img:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600',title:'Counting 11 to 20',quiz:[{q:'पंद्रह के बाद क्या आता है? सोलह बोलो',a:'सोलह'}]},
-{big:'7 का टेबल',word:'सात एकम सात, सात दूनी चौदह',img:'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=600',title:'7 ka Table',quiz:[{q:'सात एकम कितना होता है? सात बोलो',a:'सात'}]},
-],
-hindi:[
-{big:'अ से अनार',word:'अनार - Pomegranate',img:'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600',title:'अ से अनार',quiz:[{q:'अ से क्या होता है? अनार बोलो',a:'अनार'},{q:'क से क्या होता है? कबूतर बोलो',a:'कबूतर'}]},
-{big:'आ से आम',word:'आम - Mango',img:'https://images.unsplash.com/photo-1553279768-865429fa0078?w=600',title:'आ से आम',quiz:[{q:'आ से क्या होता है? आम बोलो',a:'आम'}]},
-{big:'क से कबूतर',word:'कबूतर - Pigeon',img:'https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600',title:'क से कबूतर',quiz:[{q:'क से क्या होता है? कबूतर बोलो',a:'कबूतर'}]},
-],
-english:[
-{big:'A for Apple',word:'Apple - Seb',img:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600',title:'A for Apple',quiz:[{q:'A for what? Apple bolo',a:'apple'}]},
-{big:'B for Ball',word:'Ball - Gend',img:'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=600',title:'B for Ball',quiz:[{q:'B for what? Ball bolo',a:'ball'}]},
-{big:'C for Cat',word:'Cat - Billi',img:'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600',title:'C for Cat',quiz:[{q:'C for what? Cat bolo',a:'cat'}]},
-]
-};
-
-function pick(){
+function pickVoice(){
   let v=speechSynthesis.getVoices();
-  hv = v.find(x=>x.name==='Google हिन्दी') || v.find(x=>x.name.toLowerCase().includes('google') && x.lang==='hi-IN') || v.find(x=>x.name.toLowerCase().includes('swara')) || v.find(x=>x.name.toLowerCase().includes('kalpana')) || v.find(x=>x.lang==='hi-IN') || v[0];
+  hv = v.find(x=>x.name==='Google हिन्दी') || v.find(x=>x.name.toLowerCase().includes('google') && x.lang==='hi-IN') || v.find(x=>x.name.toLowerCase().includes('swara')) || v.find(x=>x.lang==='hi-IN') || v[0];
   ev = v.find(x=>x.name==='Google US English') || v.find(x=>x.name.toLowerCase().includes('google') && x.lang==='en-IN') || v.find(x=>x.lang==='en-IN') || v.find(x=>x.lang.startsWith('en')) || v[0];
 }
-speechSynthesis.onvoiceschanged=pick; pick(); setTimeout(pick,1500);
-function showPage(n){ currentPage=n; document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('page'+n).classList.add('active'); }
-function setSpeech(n,t){ document.getElementById('speech'+n).innerText=t; }
-function setHeard(n,t){ document.getElementById('heard'+n).innerText='Tumne bola: '+t; }
-function isHindiMode(){ return teacher==='hindi'; }
-function updateBadges(){
-  let txt=teacher==='hindi'?'👧🏻 Santoo - Hindi Teacher':'👦🏻 Satya - English Teacher';
-  ['2','3','4','5'].forEach(n=>{ let el=document.getElementById('teacherBadge'+n); if(el) el.innerText=txt; });
-}
-function speak(text,cb){
-  let hindi=isHindiMode();
+speechSynthesis.onvoiceschanged=pickVoice; pickVoice(); setTimeout(pickVoice,1500);
+
+function setSpeech(t){ document.getElementById('speechBox').innerText=t; }
+function setHeard(t){ document.getElementById('heardBox').innerText='Tumne bola: '+t; }
+function speak(text, isHindi, cb){
   if(recognition) try{recognition.stop()}catch(e){}
-  document.querySelectorAll('.micBtn').forEach(b=>b.classList.add('speaking'));
+  document.getElementById('micBtn').classList.add('speaking');
   speechSynthesis.cancel();
-  let u=new SpeechSynthesisUtterance(text); u.lang=hindi?'hi-IN':'en-IN'; u.voice=hindi?hv:ev; u.rate=0.85; u.pitch=1.1;
-  u.onend=()=>{ document.querySelectorAll('.micBtn').forEach(b=>b.classList.remove('speaking')); if(cb)cb(); };
-  u.onerror=()=>{ document.querySelectorAll('.micBtn').forEach(b=>b.classList.remove('speaking')); if(cb)cb(); };
+  let u=new SpeechSynthesisUtterance(text);
+  u.lang=isHindi?'hi-IN':'en-IN'; u.voice=isHindi?hv:ev; u.rate=0.85; u.pitch=1.1;
+  u.onend=()=>{ document.getElementById('micBtn').classList.remove('speaking'); if(cb)cb(); };
+  u.onerror=()=>{ document.getElementById('micBtn').classList.remove('speaking'); if(cb)cb(); };
   speechSynthesis.speak(u);
 }
-// ===== TEACHER CHUNO - SANTOO = HINDI, SATYA = ENGLISH =====
-function chooseTeacher(t){
+
+// STEP 1 FLOW - Prompt ke hisab se
+function pickTeacher(t){
   teacher=t;
-  document.getElementById('cardSantoo').classList.toggle('selected',t==='hindi');
-  document.getElementById('cardSatya').classList.toggle('selected',t==='english');
-  document.getElementById('langBox').style.display='block';
-  document.getElementById('btnHindi').style.display=t==='hindi'?'block':'none';
-  document.getElementById('btnEnglish').style.display=t==='english'?'block':'none';
-  if(t==='hindi'){ setSpeech(1,'Santoo chuni! Santoo Hindi Teacher hai. Hindi seekhna hai to Hindi wala button dabao ya Hindi bolo.'); speak('Santoo chuni! Main Hindi Teacher hoon. Hindi seekhna hai to Hindi bolo.'); }
-  else { setSpeech(1,'Satya chosen! Satya is English Teacher. For English, press English button or say English.'); speak('Satya chosen! I am your English Teacher. Say English to learn English.'); }
-}
-function confirmTeacher(t){
-  teacher=t; updateBadges(); showPage(2);
-  if(t==='hindi'){
-    setSpeech(2,'Namaste! Main Santoo hu, tumhari Hindi Teacher! Tumhara naam kya hai?');
-    speak('Namaste! Main Santoo hu, tumhari Hindi Teacher! Tumhara naam kya hai?');
+  document.getElementById('cardSantoo').classList.toggle('selected', t==='santoo');
+  document.getElementById('cardSatya').classList.toggle('selected', t==='satya');
+  if(t==='santoo'){
+    step='name';
+    setSpeech('Hi! Main Santoo hoon. Tumhara naam kya hai?');
+    speak('Hi! Main Santoo hoon. Tumhara naam kya hai?', true);
   } else {
-    setSpeech(2,'Hello! I am Satya, your English Teacher! What is your name?');
-    speak('Hello! I am Satya, your English Teacher! What is your name?');
+    step='name';
+    setSpeech('Hi! I am Satya. What is your name?');
+    speak('Hi! I am Satya. What is your name?', false);
   }
 }
-function saveName(){
-  let v=document.getElementById('nameInput').value.trim(); if(v) childName=v;
-  if(!childName){ alert(isHindiMode()?'Naam likho ya bolo':'Please tell your name'); return; }
-  showPage(3);
-  if(isHindiMode()){ setSpeech(3,'Namaste '+childName+'! Main Santoo hu! Kya seekhna hai? Maths, Hindi ya English bolo.'); speak('Namaste '+childName+'! Main Santoo hu! Kya seekhna hai? Maths, Hindi ya English bolo.'); }
-  else { setSpeech(3,'Hello '+childName+'! I am Satya! What do you want to learn? Maths, Hindi or English?'); speak('Hello '+childName+'! I am Satya! What do you want to learn? Maths, Hindi or English?'); }
+function pickLang(l){
+  lang=l; step='done';
+  let msg='';
+  if(teacher==='santoo'){
+    if(l==='hindi') msg='Bahut badhiya '+childName+'! Hum Hindi me seekhenge!';
+    else if(l==='english') msg='Great '+childName+'! Hum English me seekhenge!';
+    else msg='Chalo '+childName+'! Hum Hinglish me seekhenge, masti se!';
+    setSpeech(msg+' Step 1 Complete! Ab Step 2 me Home Screen banayenge.');
+    speak(msg+' Step 1 complete ho gaya!', true);
+  } else {
+    if(l==='hindi') msg='Great '+childName+'! We will learn in Hindi!';
+    else if(l==='english') msg='Excellent '+childName+'! We will learn in English!';
+    else msg='Chalo '+childName+'! We will learn in Hinglish!';
+    setSpeech(msg+' Step 1 Complete! Next Step 2 - Home Screen.');
+    speak(msg+' Step 1 complete!', false);
+  }
+  document.getElementById('step1Done').innerText='✅ STEP 1 DONE - Teacher: '+teacher+' | Naam: '+childName+' | Language: '+lang;
+  // Save for Step 2
+  localStorage.setItem('bolo_teacher', teacher);
+  localStorage.setItem('bolo_name', childName);
+  localStorage.setItem('bolo_lang', lang);
 }
-function openSubject(s){
-  curSubject=s; showPage(4);
-  let titles={maths:'MATHS',hindi:'HINDI',english:'ENGLISH'};
-  if(isHindiMode()){ setSpeech(4,titles[s]+' khul gaya! Lecture chuno.'); speak(titles[s]+' khul gaya! Lecture 1 bolo ya tap karo.'); }
-  else { setSpeech(4,titles[s]+' is open! Choose lecture.'); speak(titles[s]+' is open! Say Lecture 1 or tap.'); }
-  let list=document.getElementById('lectureList'); list.innerHTML='';
-  DATA[s].forEach((it,i)=>{
-    let b=document.createElement('button'); b.className='bigBtn lecBtn'; b.innerHTML='Lecture '+(i+1)+' - '+it.title+'<br><small>'+it.big+'</small>'; b.onclick=()=>openLecture(i); list.appendChild(b);
-  });
-}
-function openLecture(i){
-  curIdx=i; showPage(5); document.getElementById('scoreCard').style.display='none';
-  let it=DATA[curSubject][curIdx];
-  document.getElementById('lecImg').src=it.img; document.getElementById('lecBig').innerText=it.big; document.getElementById('lecWord').innerText=it.word;
-  if(isHindiMode()){ setSpeech(5,'Lecture '+(i+1)+' - '+it.title+'. '+it.big+'. Test ke liye Test Do bolo.'); speak('Lecture '+(i+1)+' - '+it.title+'. '+it.big+'. '+it.word+'. Test ke liye Test Do bolo.'); }
-  else { setSpeech(5,'Lecture '+(i+1)+' - '+it.title+'. '+it.big+'. Say Test for test.'); speak('Lecture '+(i+1)+' - '+it.title+'. '+it.big+'. '+it.word+'. Say Test for test.'); }
-}
-function nextLecture(){ curIdx=(curIdx+1)%DATA[curSubject].length; openLecture(curIdx); }
-function prevLecture(){ curIdx=(curIdx-1+DATA[curSubject].length)%DATA[curSubject].length; openLecture(curIdx); }
-function speakCurrent(){ let it=DATA[curSubject][curIdx]; speak(it.big+'. '+it.word); }
 function startVoice(){
   let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){ alert('Mic ke liye Edge ya Chrome me kholo: sakshi-singh8799.github.io/Bolo-Seekho/'); return; }
+  if(!SR){ alert('Edge / Chrome me kholo: sakshi-singh8799.github.io/Bolo-Seekho/'); return; }
   if(recognition) try{recognition.stop()}catch(e){}
-  recognition=new SR(); recognition.lang=isHindiMode()?'hi-IN':'en-IN'; recognition.continuous=false;
-  document.querySelectorAll('.micBtn').forEach(b=>b.classList.add('listening'));
-  document.getElementById('status'+currentPage).innerText='🎤 Sun rahi hu... Bolo!';
+  recognition=new SR(); recognition.lang='hi-IN'; recognition.continuous=false;
+  document.getElementById('micBtn').classList.add('listening');
+  document.getElementById('statusText').innerText='🎤 Sun rahi hu... Bolo!';
+  // Silence - 8 sec baad repeat - Prompt ke hisab se
+  let silenceTimer=setTimeout(()=>{ try{recognition.stop()}catch(e){} }, 8000);
   recognition.onresult=(e)=>{
-    let h=e.results[0][0].transcript.toLowerCase(); setHeard(currentPage,h);
-    document.querySelectorAll('.micBtn').forEach(b=>b.classList.remove('listening'));
-    if(isQuizOn){ checkAnswer(h); return; }
-    if(currentPage===1){
-      if(h.includes('santoo')||h.includes('santu')) chooseTeacher('hindi');
-      else if(h.includes('satya')) chooseTeacher('english');
-      else if(h.includes('hindi')||h.includes('हिन्दी')) confirmTeacher('hindi');
-      else if(h.includes('english')||h.includes('इंग्लिश')) confirmTeacher('english');
-      else speak('Santoo ya Satya bolo, ya tap karo.');
+    clearTimeout(silenceTimer);
+    let h=e.results[0][0].transcript.toLowerCase();
+    setHeard(h);
+    document.getElementById('micBtn').classList.remove('listening');
+    failCount=0;
+    if(step==='teacher'){
+      if(h.includes('santoo')||h.includes('santu')) pickTeacher('santoo');
+      else if(h.includes('satya')) pickTeacher('satya');
+      else { speak('Santoo ya Satya bolo.', true); }
     }
-    else if(currentPage===2){ childName=h.replace('mera naam','').replace('my name is','').replace('मेरा नाम','').trim(); document.getElementById('nameInput').value=childName; saveName(); }
-    else if(currentPage===3){
-      if(h.includes('math')||h.includes('ganit')) openSubject('maths');
-      else if(h.includes('hindi')) openSubject('hindi');
-      else if(h.includes('english')) openSubject('english');
-      else speak(isHindiMode()?'Maths, Hindi ya English bolo.':'Say Maths, Hindi or English.');
+    else if(step==='name'){
+      childName=h.replace('mera naam','').replace('my name is','').replace('मेरा नाम','').trim();
+      childName=childName.charAt(0).toUpperCase()+childName.slice(1);
+      step='language';
+      document.getElementById('langBox').style.display='block';
+      if(teacher==='santoo'){
+        setSpeech('Namaste '+childName+'! Hindi, English ya Hinglish?');
+        speak('Namaste '+childName+'! Hindi, English ya Hinglish?', true);
+      } else {
+        setSpeech('Hello '+childName+'! Hindi, English or Hinglish?');
+        speak('Hello '+childName+'! Hindi, English or Hinglish?', false);
+      }
     }
-    else if(currentPage===4){ let n=parseInt((h.match(/\d+/)||[])[0]||'0'); if(n>=1) openLecture(n-1); else speak('Lecture 1 bolo.'); }
-    else if(currentPage===5){
-      if(h.includes('test')) startQuiz();
-      else if(h.includes('next')||h.includes('aage')) nextLecture();
-      else if(h.includes('previous')||h.includes('piche')) prevLecture();
-      else if(h.includes('back')) showPage(4);
-      else speak('Test do bolo.');
+    else if(step==='language'){
+      if(h.includes('hindi')||h.includes('हिन्दी')) pickLang('hindi');
+      else if(h.includes('english')||h.includes('इंग्लिश')) pickLang('english');
+      else if(h.includes('hinglish')||h.includes('hinglish')) pickLang('hinglish');
+      else { speak('Hindi, English ya Hinglish bolo.', true); }
+    }
+    else if(step==='done'){
+      if(h.includes('change')||h.includes('badlo')){
+        step='language'; document.getElementById('langBox').style.display='block';
+        speak('Hindi, English ya Hinglish bolo.', true);
+      }
     }
   };
   recognition.onerror=(e)=>{
-    document.querySelectorAll('.micBtn').forEach(b=>b.classList.remove('listening'));
-    if(e.error==='not-allowed'){ alert('Mic Block hai! Upar 🔒 Lock > Mic > Allow > Refresh karo'); }
-    else { document.getElementById('status'+currentPage).innerText='Mic nahi chala, button pe tap karke bhi chal jayega'; }
+    clearTimeout(silenceTimer);
+    document.getElementById('micBtn').classList.remove('listening');
+    if(e.error==='not-allowed'){ alert('Mic Block hai! Upar 🔒 Lock > Mic > Allow > Refresh karo'); return; }
+    // Noise / Unclear - Prompt ke hisab se - 2 baar ke baad jawab bata do
+    failCount++;
+    if(failCount>=2){ setSpeech('Koi baat nahi, chalo aage badhte hain. Santoo ya Satya bolo.'); speak('Mujhe sunai nahi diya, ek baar aur bolo? Santoo ya Satya bolo.', true); failCount=0; }
+    else { speak('Mujhe sunai nahi diya, ek baar aur bolo?', true); }
   };
-  try{ recognition.start(); }catch(e){}
-}
-function startQuiz(){ isQuizOn=true; quizQ=0; quizScore=0; quizQuestions=DATA[curSubject][curIdx].quiz; askQuiz(); }
-function askQuiz(){
-  if(quizQ>=quizQuestions.length){ showScore(); return; }
-  let q=quizQuestions[quizQ]; setSpeech(5,q.q); speak(q.q,()=>{ setTimeout(()=>startVoice(),800); });
-}
-function checkAnswer(heard){
-  let correct=quizQuestions[quizQ].a.toLowerCase();
-  if(heard.includes(correct)){ quizScore++; speak(isHindiMode()?'Wah! Sahi jawab! ✅':'Wow! Correct answer! ✅',()=>{ quizQ++; askQuiz(); }); }
-  else { speak(isHindiMode()?'Koi baat nahi, sahi jawab hai '+correct+'. Chalo agla sawal.':'No problem, correct answer is '+correct+'. Next question.',()=>{ quizQ++; askQuiz(); }); }
-}
-function showScore(){
-  isQuizOn=false;
-  let total=quizQuestions.length; let percent=Math.round((quizScore/total)*100);
-  allScores.push(percent); localStorage.setItem('bolo_scores',JSON.stringify(allScores));
-  let high=Math.max(...allScores), low=Math.min(...allScores);
-  document.getElementById('scoreCard').style.display='block';
-  document.getElementById('curScore').innerText=quizScore+'/'+total+' ('+percent+'%)';
-  document.getElementById('highScore').innerText=high+'%';
-  document.getElementById('lowScore').innerText=low+'%';
-  document.getElementById('correctCount').innerText=quizScore+' ✅';
-  document.getElementById('wrongCount').innerText=(total-quizScore)+' ❌';
-  let speakMarks='';
-  if(isHindiMode()){
-    speakMarks='Test khatam! Tumhe '+total+' me se '+quizScore+' number mile! '+percent+' percent aaye! ';
-    if(quizScore===total) speakMarks+='Pure number aaye! Wah! Tum to superstar ho!';
-    else if(percent>=70) speakMarks+='Bahut badhiya!';
-    else speakMarks+='Koi baat nahi, hum phir se seekhenge!';
-  } else {
-    speakMarks='Test finished! You got '+quizScore+' out of '+total+'! '+percent+' percent! ';
-    if(quizScore===total) speakMarks+='Full marks! You are a superstar!';
-    else if(percent>=70) speakMarks+='Very good!';
-    else speakMarks+='No problem, we will learn again!';
-  }
-  setSpeech(5,'Score: '+quizScore+'/'+total+' - '+percent+'%');
-  speak(speakMarks);
 }
 </script>
 </body>
